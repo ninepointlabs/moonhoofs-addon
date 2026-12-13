@@ -1,0 +1,3296 @@
+{
+ "meta": {
+  "checked": "2026-12-12",
+  "client": "1.60.1",
+  "interface": 16001,
+  "project_id": 18,
+  "spell_data_build": "1.60.1.71346 (endgametools) / 1.60.1.70532+ (Icy Veins DB)",
+  "notes": "id is the spell ID for id_rank; ranks[].id is null unless sourced. Levels from endgametools tooltips and Warcraft Tavern / wiki."
+ },
+ "spells": [
+  {
+   "key": "wrath",
+   "name": "Wrath",
+   "id": 5176,
+   "id_rank": 1,
+   "level": 1,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 1,
+     "id": 5176
+    },
+    {
+     "rank": 2,
+     "level": 6,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 14,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 22,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 46,
+     "id": null
+    },
+    {
+     "rank": 8,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "damage",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Cheap Nature bolt; your main filler spell.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5176"
+   ],
+   "unconfirmed": false,
+   "note": "Default at level 1. Redesigned to be cheap with lower damage (deep dive); never consumes Clearcasting."
+  },
+  {
+   "key": "moonfire",
+   "name": "Moonfire",
+   "id": 8921,
+   "id_rank": 1,
+   "level": 4,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 4,
+     "id": 8921
+    },
+    {
+     "rank": 2,
+     "level": 10,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 16,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 22,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 8,
+     "level": 46,
+     "id": null
+    },
+    {
+     "rank": 9,
+     "level": 52,
+     "id": null
+    },
+    {
+     "rank": 10,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "damage",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Instant Arcane hit plus damage over time.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/8921"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "starfire",
+   "name": "Starfire",
+   "id": 2912,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 2912
+    },
+    {
+     "rank": 2,
+     "level": 26,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 58,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "damage",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Slow, big Arcane nuke; faster with Eclipse charges.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/2912"
+   ],
+   "unconfirmed": false,
+   "note": "Base damage +40% at launch (Nov 2)."
+  },
+  {
+   "key": "entangling_roots",
+   "name": "Entangling Roots",
+   "id": 339,
+   "id_rank": 1,
+   "level": 8,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 8,
+     "id": 339
+    },
+    {
+     "rank": 2,
+     "level": 18,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Roots one enemy in place; now castable indoors.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/339"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "hurricane",
+   "name": "Hurricane",
+   "id": 16914,
+   "id_rank": 1,
+   "level": 40,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 40,
+     "id": 16914
+    },
+    {
+     "rank": 2,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "damage",
+   "form": null,
+   "reagent": null,
+   "cooldown": "none",
+   "what": "Channeled area Nature storm; no cooldown in Forever.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/16914"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "insect_swarm",
+   "name": "Insect Swarm",
+   "id": 5570,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 2,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "damage",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Talent DoT that also lowers the target's hit chance.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://www.icy-veins.com/wow-forever/druid-class-overview",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5570"
+   ],
+   "unconfirmed": false,
+   "note": "Balance 16-point talent. Rank 1 level 20 per Icy Veins DB, 25 per Warcraft Tavern (conflict). Ranks 2-5 trainer."
+  },
+  {
+   "key": "healing_touch",
+   "name": "Healing Touch",
+   "id": 5185,
+   "id_rank": 1,
+   "level": 1,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 1,
+     "id": 5185
+    },
+    {
+     "rank": 2,
+     "level": 8,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 14,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 20,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 26,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 32,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 8,
+     "level": 44,
+     "id": null
+    },
+    {
+     "rank": 9,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 10,
+     "level": 56,
+     "id": null
+    },
+    {
+     "rank": 11,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Big direct heal with a cast time.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5185"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "rejuvenation",
+   "name": "Rejuvenation",
+   "id": 774,
+   "id_rank": 1,
+   "level": 4,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 4,
+     "id": 774
+    },
+    {
+     "rank": 2,
+     "level": 10,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 16,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 22,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 8,
+     "level": 46,
+     "id": null
+    },
+    {
+     "rank": 9,
+     "level": 52,
+     "id": null
+    },
+    {
+     "rank": 10,
+     "level": 58,
+     "id": null
+    },
+    {
+     "rank": 11,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Heal over time; stacks with other Druids and can crit.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/774"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "regrowth",
+   "name": "Regrowth",
+   "id": 8936,
+   "id_rank": 1,
+   "level": 12,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 12,
+     "id": 8936
+    },
+    {
+     "rank": 2,
+     "level": 18,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 24,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 36,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 8,
+     "level": 54,
+     "id": null
+    },
+    {
+     "rank": 9,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Direct heal plus a heal over time; much cheaper in Forever.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/8936"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "tranquility",
+   "name": "Tranquility",
+   "id": 740,
+   "id_rank": 1,
+   "level": 30,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 30,
+     "id": 740
+    },
+    {
+     "rank": 2,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": "5 min",
+   "what": "Channeled party heal over 10 s.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/740"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "swiftmend",
+   "name": "Swiftmend",
+   "id": 18562,
+   "id_rank": null,
+   "level": 25,
+   "ranks": [],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Instant heal on a target with your Rejuvenation or Regrowth; does not consume it.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://db.icy-veins.com/wow-forever/spells/18562"
+   ],
+   "unconfirmed": false,
+   "note": "Restoration 16-point talent. Level 25 per Warcraft Tavern (talent points). Requires the casting Druid's own HoT."
+  },
+  {
+   "key": "wild_growth",
+   "name": "Wild Growth",
+   "id": 408120,
+   "id_rank": 1,
+   "level": 40,
+   "ranks": [
+    {
+     "rank": 2,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 60,
+     "id": 1238215
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": "6 sec",
+   "what": "Talent party heal over time, 3 s cast, 6 s cooldown.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2403040",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/408120",
+    "https://db.icy-veins.com/wow-forever/spells/1238215"
+   ],
+   "unconfirmed": false,
+   "note": "31-point talent. Rank 3 id 1238215 (level 60)."
+  },
+  {
+   "key": "rebirth",
+   "name": "Rebirth",
+   "id": 20484,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 20484
+    },
+    {
+     "rank": 2,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": "Maple Seed (rank 1); see reagents",
+   "cooldown": "30 min",
+   "what": "Resurrects a dead ally in combat.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/20484"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "revive",
+   "name": "Revive",
+   "id": 437138,
+   "id_rank": 1,
+   "level": 12,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 12,
+     "id": 437138
+    },
+    {
+     "rank": 2,
+     "level": 24,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 36,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 60,
+     "id": 1237951
+    }
+   ],
+   "kind": "heal",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Out-of-combat resurrection (new in Forever).",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/437138",
+    "https://db.icy-veins.com/wow-forever/spells/1237951"
+   ],
+   "unconfirmed": false,
+   "note": "Rank 5 id 1237951 (level 60)."
+  },
+  {
+   "key": "innervate",
+   "name": "Innervate",
+   "id": 29166,
+   "id_rank": null,
+   "level": 40,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 40,
+     "id": 29166
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": "6 min",
+   "what": "Target regains mana 400% faster for 20 s.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/29166"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "remove_curse",
+   "name": "Remove Curse",
+   "id": 2782,
+   "id_rank": null,
+   "level": 24,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 24,
+     "id": 2782
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Removes one curse from a friendly target.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/2782"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "cure_poison",
+   "name": "Cure Poison",
+   "id": 8946,
+   "id_rank": null,
+   "level": 14,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 14,
+     "id": 8946
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Removes one poison; learned from a class quest at 14.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/8946"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "abolish_poison",
+   "name": "Abolish Poison",
+   "id": 2893,
+   "id_rank": null,
+   "level": 26,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 26,
+     "id": 2893
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Removes a poison now and more over 8 s.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/2893"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "mark_of_the_wild",
+   "name": "Mark of the Wild",
+   "id": 1126,
+   "id_rank": 1,
+   "level": 1,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 1,
+     "id": 1126
+    },
+    {
+     "rank": 2,
+     "level": 10,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 20,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "buff",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Armor and all stats buff for 1 hour.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1126"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "gift_of_the_wild",
+   "name": "Gift of the Wild",
+   "id": 21849,
+   "id_rank": 1,
+   "level": 50,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 50,
+     "id": 21849
+    },
+    {
+     "rank": 2,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "buff",
+   "form": null,
+   "reagent": "Wild Berries (rank 1), Wild Thornroot (rank 2)",
+   "cooldown": null,
+   "what": "Mark of the Wild for the whole party and raid, 1 hour.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://warcraft.wiki.gg/wiki/Gift_of_the_Wild_(Classic)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/21849"
+   ],
+   "unconfirmed": false,
+   "note": "Rank 1 taught by Book: Gift of the Wild (item 17682) per Icy Veins DB and wiki."
+  },
+  {
+   "key": "thorns",
+   "name": "Thorns",
+   "id": 467,
+   "id_rank": 1,
+   "level": 6,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 6,
+     "id": 467
+    },
+    {
+     "rank": 2,
+     "level": 14,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 24,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 44,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "buff",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Damages melee attackers of the target; lasts 10 min.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/467"
+   ],
+   "unconfirmed": false,
+   "note": "Scales with caster spell power (6%) while the caster is near."
+  },
+  {
+   "key": "omen_of_clarity",
+   "name": "Omen of Clarity",
+   "id": 16864,
+   "id_rank": null,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 20,
+     "id": 16864
+    }
+   ],
+   "kind": "buff",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Passive: chance for a free next spell or ability (Clearcasting).",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/16864"
+   ],
+   "unconfirmed": false,
+   "note": "Baseline in Forever (was a talent)."
+  },
+  {
+   "key": "barkskin",
+   "name": "Barkskin",
+   "id": 22812,
+   "id_rank": null,
+   "level": 44,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 44,
+     "id": 22812
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": "1 min",
+   "what": "Takes 20% less physical damage for 15 s; works in forms.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/22812"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "hibernate",
+   "name": "Hibernate",
+   "id": 2637,
+   "id_rank": 1,
+   "level": 18,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 18,
+     "id": 2637
+    },
+    {
+     "rank": 2,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Puts a Beast or Dragonkin to sleep.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/2637"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "soothe_animal",
+   "name": "Soothe Animal",
+   "id": 2908,
+   "id_rank": 1,
+   "level": 22,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 22,
+     "id": 2908
+    },
+    {
+     "rank": 2,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Shrinks a beast's aggro range.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/2908"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "faerie_fire",
+   "name": "Faerie Fire",
+   "id": 770,
+   "id_rank": 1,
+   "level": 18,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 18,
+     "id": 770
+    },
+    {
+     "rank": 2,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Lowers armor, stops stealth; free with a 6 s cooldown in bear and cat.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/770"
+   ],
+   "unconfirmed": false,
+   "note": "Feral Faerie Fire talent removed; this baseline spell works in forms."
+  },
+  {
+   "key": "natures_grasp",
+   "name": "Nature's Grasp",
+   "id": 16689,
+   "id_rank": 1,
+   "level": 10,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 10,
+     "id": 16689
+    },
+    {
+     "rank": 2,
+     "level": 18,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": "1 min",
+   "what": "Next melee attacker gets rooted; baseline at 10, works in form.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/16689"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "teleport_moonglade",
+   "name": "Teleport: Moonglade",
+   "id": 18960,
+   "id_rank": null,
+   "level": 10,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 10,
+     "id": 18960
+    }
+   ],
+   "kind": "utility",
+   "form": null,
+   "reagent": null,
+   "cooldown": null,
+   "what": "Teleports you to Moonglade (10 s cast, not in form).",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://warcraft.wiki.gg/wiki/Moonglade_(quest)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/18960"
+   ],
+   "unconfirmed": false,
+   "note": "Learned on accepting the Moonglade quest at 10. No cooldown listed."
+  },
+  {
+   "key": "track_humanoids",
+   "name": "Track Humanoids",
+   "id": 5225,
+   "id_rank": null,
+   "level": 32,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 32,
+     "id": 5225
+    }
+   ],
+   "kind": "utility",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Shows humanoids on the minimap (cat).",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5225"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "claw",
+   "name": "Claw",
+   "id": 1082,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 1082
+    },
+    {
+     "rank": 2,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Combo point builder.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1082"
+   ],
+   "unconfirmed": false,
+   "note": "Learned from the Cat Form quest. Icy Veins DB shows both \"Rank 1\" and \"Rank 3\" for 1082."
+  },
+  {
+   "key": "rake",
+   "name": "Rake",
+   "id": 1822,
+   "id_rank": 1,
+   "level": 24,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 24,
+     "id": 1822
+    },
+    {
+     "rank": 2,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 44,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Bleed that awards a combo point.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1822"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "rip",
+   "name": "Rip",
+   "id": 1079,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 1079
+    },
+    {
+     "rank": 2,
+     "level": 28,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 36,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 44,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 52,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Bleed finisher.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1079"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "ferocious_bite",
+   "name": "Ferocious Bite",
+   "id": null,
+   "id_rank": 1,
+   "level": 24,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 24,
+     "id": null
+    },
+    {
+     "rank": 2,
+     "level": 32,
+     "id": 22568
+    },
+    {
+     "rank": 3,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 48,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 56,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Direct-damage finisher.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/22568"
+   ],
+   "unconfirmed": false,
+   "note": "New rank 1 at 24 in Forever (ID not found). 22568 = rank 2 at 32 (Icy Veins DB)."
+  },
+  {
+   "key": "shred",
+   "name": "Shred",
+   "id": 5221,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 5221
+    },
+    {
+     "rank": 2,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 38,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 46,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Big builder from behind the target.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5221"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "ravage",
+   "name": "Ravage",
+   "id": 6785,
+   "id_rank": 1,
+   "level": 32,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 32,
+     "id": 6785
+    },
+    {
+     "rank": 2,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Opener from Prowl, behind the target.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/6785"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "pounce",
+   "name": "Pounce",
+   "id": 9005,
+   "id_rank": 1,
+   "level": 36,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 36,
+     "id": 9005
+    },
+    {
+     "rank": 2,
+     "level": 46,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 56,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Stun opener from Prowl plus a bleed.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/9005"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "prowl",
+   "name": "Prowl",
+   "id": 5215,
+   "id_rank": 1,
+   "level": 20,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 20,
+     "id": 5215
+    },
+    {
+     "rank": 2,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": "10 sec",
+   "what": "Stealth in Cat Form.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5215"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "dash",
+   "name": "Dash",
+   "id": 1850,
+   "id_rank": 1,
+   "level": 26,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 26,
+     "id": 1850
+    },
+    {
+     "rank": 2,
+     "level": 46,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": "5 min",
+   "what": "Run faster for 15 s.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1850"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "cower",
+   "name": "Cower",
+   "id": 8998,
+   "id_rank": 1,
+   "level": 28,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 28,
+     "id": 8998
+    },
+    {
+     "rank": 2,
+     "level": 40,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 52,
+     "id": null
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": "10 sec",
+   "what": "Lowers your threat.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/8998"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "poised",
+   "name": "Poised",
+   "id": 1328829,
+   "id_rank": null,
+   "level": 32,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 32,
+     "id": 1328829
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Passive: at full energy out of combat, next ability costs 10 less.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1328829"
+   ],
+   "unconfirmed": false,
+   "note": "New in Forever (Nov 2)."
+  },
+  {
+   "key": "feline_grace",
+   "name": "Feline Grace",
+   "id": 20719,
+   "id_rank": null,
+   "level": 40,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 40,
+     "id": 20719
+    }
+   ],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Passive: less falling damage.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/20719"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "shifting_power",
+   "name": "Shifting Power",
+   "id": 1322605,
+   "id_rank": null,
+   "level": 40,
+   "ranks": [],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": "8 sec (Icy Veins DB) vs 16 sec (Blizzard beta notes) - conflict",
+   "what": "Talent: spend mana (Cat Form cost) for 40 energy.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://www.icy-veins.com/wow-forever/druid-class-overview",
+    "https://db.icy-veins.com/wow-forever/spells/1322605"
+   ],
+   "unconfirmed": false,
+   "note": "Replaces powershifting; not usable at full energy."
+  },
+  {
+   "key": "tigers_fury",
+   "name": "Tiger's Fury",
+   "id": null,
+   "id_rank": null,
+   "level": null,
+   "ranks": [],
+   "kind": "cat",
+   "form": "cat",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Removed in Forever.",
+   "sources": [
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://us.forums.blizzard.com/en/wow/t/2360696"
+   ],
+   "unconfirmed": false,
+   "note": "Removed; replaced by Shifting Power."
+  },
+  {
+   "key": "maul",
+   "name": "Maul",
+   "id": 6807,
+   "id_rank": 1,
+   "level": 10,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 10,
+     "id": 6807
+    },
+    {
+     "rank": 2,
+     "level": 18,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 26,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 6,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 7,
+     "level": 58,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Next swing hits harder (rage dump).",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/6807"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "growl",
+   "name": "Growl",
+   "id": 6795,
+   "id_rank": null,
+   "level": 10,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 10,
+     "id": 6795
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "8 sec",
+   "what": "Taunt; 8 s cooldown.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/6795"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "swipe",
+   "name": "Swipe",
+   "id": 779,
+   "id_rank": 1,
+   "level": 16,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 16,
+     "id": 779
+    },
+    {
+     "rank": 2,
+     "level": 24,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 44,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 54,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Hits 3 nearby enemies; scales with attack power.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/779"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "demoralizing_roar",
+   "name": "Demoralizing Roar",
+   "id": 99,
+   "id_rank": 1,
+   "level": 10,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 10,
+     "id": 99
+    },
+    {
+     "rank": 2,
+     "level": 20,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 32,
+     "id": null
+    },
+    {
+     "rank": 4,
+     "level": 42,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 52,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Lowers nearby enemies' attack power.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/99"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "bash",
+   "name": "Bash",
+   "id": 5211,
+   "id_rank": 1,
+   "level": 14,
+   "ranks": [
+    {
+     "rank": 1,
+     "level": 14,
+     "id": 5211
+    },
+    {
+     "rank": 2,
+     "level": 30,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 46,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "1 min",
+   "what": "Stuns the target.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5211"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "enrage",
+   "name": "Enrage",
+   "id": 5229,
+   "id_rank": null,
+   "level": 12,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 12,
+     "id": 5229
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "1 min",
+   "what": "Instant 10 rage plus 20 over 10 s, lowers armor.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5229"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "feral_charge",
+   "name": "Feral Charge",
+   "id": 1238122,
+   "id_rank": null,
+   "level": 20,
+   "ranks": [],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Talent charge; bear version roots and interrupts, cat version leaps behind.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://db.icy-veins.com/wow-forever/spells/1238122"
+   ],
+   "unconfirmed": false,
+   "note": "11-point talent; cat version 30 s cooldown per deep dive."
+  },
+  {
+   "key": "frenzied_regeneration",
+   "name": "Frenzied Regeneration",
+   "id": 22842,
+   "id_rank": 1,
+   "level": 36,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 36,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "3 min",
+   "what": "Turns rage into health; up to 100% of max health.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/22842"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "challenging_roar",
+   "name": "Challenging Roar",
+   "id": 5209,
+   "id_rank": null,
+   "level": 28,
+   "ranks": [
+    {
+     "rank": null,
+     "level": 28,
+     "id": 5209
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "10 min",
+   "what": "Area taunt for 6 s.",
+   "sources": [
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5209"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "lacerate",
+   "name": "Lacerate",
+   "id": 414644,
+   "id_rank": 3,
+   "level": 25,
+   "ranks": [
+    {
+     "rank": 2,
+     "level": 34,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 42,
+     "id": 414644
+    },
+    {
+     "rank": 4,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 5,
+     "level": 58,
+     "id": 1235827
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Talent bleed that stacks to 5, high threat.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://us.forums.blizzard.com/en/wow/t/2403040",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/414644",
+    "https://db.icy-veins.com/wow-forever/spells/1235827"
+   ],
+   "unconfirmed": true,
+   "note": "Feral talent (row 4) since Nov 2. Trainer ranks 2-5 at 34/42/50/58; 414644 = rank 3, 1235827 = rank 5. Talent level: 25 per Warcraft Tavern. Level 25 is the talent level from Warcraft Tavern only."
+  },
+  {
+   "key": "primal_bite",
+   "name": "Primal Bite",
+   "id": 407995,
+   "id_rank": 1,
+   "level": 40,
+   "ranks": [
+    {
+     "rank": 2,
+     "level": 50,
+     "id": null
+    },
+    {
+     "rank": 3,
+     "level": 60,
+     "id": null
+    }
+   ],
+   "kind": "bear",
+   "form": "bear",
+   "reagent": null,
+   "cooldown": "6 sec",
+   "what": "Talent big rage hit, 6 s cooldown, high threat.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://us.forums.blizzard.com/en/wow/t/2403040",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/407995"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "moonkin_form_spell",
+   "name": "Moonkin Form",
+   "id": 24858,
+   "id_rank": null,
+   "level": 40,
+   "ranks": [],
+   "kind": "form",
+   "form": "moonkin",
+   "reagent": null,
+   "cooldown": null,
+   "what": "Balance capstone form.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-forms/",
+    "https://us.forums.blizzard.com/en/wow/t/2403040",
+    "https://db.icy-veins.com/wow-forever/spells/24858"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  }
+ ],
+ "forms": [
+  {
+   "key": "bear",
+   "name": "Bear Form",
+   "spell": "Bear Form",
+   "id": 5487,
+   "level": 10,
+   "how": "quest",
+   "quest": "Body and Heart (Night Elf, Tauren) / Strength and Mercy (Skyborne)",
+   "power": "rage",
+   "use": "Tanking and staying alive; extra armor and health.",
+   "cost": "55% of base mana",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/5487",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://www.warcrafttavern.com/forever/guides/skyborne-druid-quests/"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "aquatic",
+   "name": "Aquatic Form",
+   "spell": "Aquatic Form",
+   "id": 1066,
+   "level": 16,
+   "how": "quest",
+   "quest": "Aquatic Form (31 Horde / 5061 Alliance), chain from A Lesson to Learn",
+   "power": "mana",
+   "use": "Swim 50% faster and breathe underwater.",
+   "cost": "20% of base mana",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/1066",
+    "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "cat",
+   "name": "Cat Form",
+   "spell": "Cat Form",
+   "id": 768,
+   "level": 20,
+   "how": "quest",
+   "quest": "The Great Cat Spirit chain (98340 Horde / 98393 Alliance start)",
+   "power": "energy",
+   "use": "Melee damage, stealth (Prowl) and Dash.",
+   "cost": "55% of base mana",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/768",
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "travel",
+   "name": "Travel Form",
+   "spell": "Travel Form",
+   "id": 783,
+   "level": 30,
+   "how": "trainer",
+   "quest": null,
+   "power": "mana",
+   "use": "Move 40% faster outdoors; instant, like a mount.",
+   "cost": "20% of base mana",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/783",
+    "https://www.warcrafttavern.com/forever/guides/druid-forms/"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "dire_bear",
+   "name": "Dire Bear Form",
+   "spell": "Dire Bear Form",
+   "id": 9634,
+   "level": 40,
+   "how": "trainer",
+   "quest": null,
+   "power": "rage",
+   "use": "Upgraded Bear Form.",
+   "cost": "55% of base mana",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/spells/9634"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "moonkin",
+   "name": "Moonkin Form",
+   "spell": "Moonkin Form",
+   "id": 24858,
+   "level": 40,
+   "how": "talent",
+   "quest": null,
+   "power": "mana",
+   "use": "Balance casting form; raid 3% crit, +10% Arcane/Nature damage.",
+   "cost": "35% of base mana",
+   "sources": [
+    "https://db.icy-veins.com/wow-forever/spells/24858",
+    "https://www.warcrafttavern.com/forever/guides/druid-forms/",
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ],
+   "unconfirmed": false
+  },
+  {
+   "key": "tree_of_life",
+   "name": "Tree of Life",
+   "spell": null,
+   "id": null,
+   "level": null,
+   "how": null,
+   "quest": null,
+   "power": null,
+   "use": "Not in Forever.",
+   "cost": null,
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-forms/"
+   ],
+   "unconfirmed": true
+  }
+ ],
+ "reagents": [
+  {
+   "item": "Maple Seed",
+   "id": 17034,
+   "for": "Rebirth",
+   "rank": 1,
+   "level": 20,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17034"
+   ]
+  },
+  {
+   "item": "Stranglethorn Seed",
+   "id": 17035,
+   "for": "Rebirth",
+   "rank": 2,
+   "level": 30,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17035"
+   ]
+  },
+  {
+   "item": "Ashwood Seed",
+   "id": 17036,
+   "for": "Rebirth",
+   "rank": 3,
+   "level": 40,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17036"
+   ]
+  },
+  {
+   "item": "Hornbeam Seed",
+   "id": 17037,
+   "for": "Rebirth",
+   "rank": 4,
+   "level": 50,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17037"
+   ]
+  },
+  {
+   "item": "Ironwood Seed",
+   "id": 17038,
+   "for": "Rebirth",
+   "rank": 5,
+   "level": 60,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17038"
+   ]
+  },
+  {
+   "item": "Wild Berries",
+   "id": 17021,
+   "for": "Gift of the Wild",
+   "rank": 1,
+   "level": 50,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17021"
+   ]
+  },
+  {
+   "item": "Wild Thornroot",
+   "id": 17026,
+   "for": "Gift of the Wild",
+   "rank": 2,
+   "level": 60,
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://db.icy-veins.com/wow-forever/items/17026"
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "key": "bear_form",
+   "name": "Heeding the Call → Moonglade → Great Bear Spirit → Body and Heart",
+   "id": null,
+   "level": 10,
+   "faction": "Horde",
+   "races": [
+    "Tauren"
+   ],
+   "start": "Druid trainer (any), then Turak Runetotem, Thunder Bluff",
+   "zone": "Thunder Bluff, Moonglade, The Barrens",
+   "reward": "Bear Form, Growl, Maul; Teleport: Moonglade on accepting \"Moonglade\"",
+   "steps": [
+    "Get Heeding the Call from your trainer",
+    "Thunder Bluff: take Moonglade, you learn Teleport: Moonglade",
+    "Moonglade: Great Bear Spirit (north-east)",
+    "Body and Heart: Moonkin Stone west of Camp Taurajo, Barrens (42,60)",
+    "Return to Turak Runetotem"
+   ],
+   "sources": [
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://warcraft.wiki.gg/wiki/Body_and_Heart",
+    "https://warcraft.wiki.gg/wiki/Moonglade_(quest)",
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ],
+   "unconfirmed": false,
+   "note": "Quest IDs (Classic baseline per wiki 2018 pages): Moonglade 5922, Body and Heart 6002 (Horde). Icy Veins links Alliance IDs 5923/5921/5929/6001 for both factions."
+  },
+  {
+   "key": "bear_form_ne",
+   "name": "Heeding the Call → Moonglade → Great Bear Spirit → Body and Heart",
+   "id": null,
+   "level": 10,
+   "faction": "Alliance",
+   "races": [
+    "NightElf"
+   ],
+   "start": "Druid trainer, then Mathrengyl Bearwalker, Darnassus",
+   "zone": "Darnassus, Moonglade, Darkshore",
+   "reward": "Bear Form, Growl, Maul; Teleport: Moonglade",
+   "steps": [
+    "Heeding the Call from trainer",
+    "Darnassus: Moonglade (5921)",
+    "Moonglade: Great Bear Spirit (5929)",
+    "Body and Heart (6001): cave east of Auberdine (42,45)"
+   ],
+   "sources": [
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://warcraft.wiki.gg/wiki/Body_and_Heart"
+   ],
+   "unconfirmed": false,
+   "note": ""
+  },
+  {
+   "key": "bear_form_skyborne",
+   "name": "The Great Ursera Spirit → Strength and Mercy",
+   "id": 94638,
+   "level": 10,
+   "faction": "Both",
+   "races": [
+    "High Order Skyborne",
+    "Windshaper Skyborne"
+   ],
+   "start": "Lotheluum Starbreeze, Valanaar, Zephras Isle (64.0,75.1)",
+   "zone": "Zephras Isle",
+   "reward": "Bear Form, Growl, Maul",
+   "steps": [
+    "The Great Ursera Spirit (94006): go to Urs'endris (69.8,61.7)",
+    "Strength and Mercy (94638): kill Ur'endra in the cave (53.9,65.4), enter from the north"
+   ],
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/skyborne-druid-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests"
+   ],
+   "unconfirmed": false,
+   "note": "Icy Veins starts at Strength and Mercy and calls the trainer step optional."
+  },
+  {
+   "key": "teleport_skyborne",
+   "name": "Moonglade",
+   "id": 94913,
+   "level": 10,
+   "faction": "Both",
+   "races": [
+    "High Order Skyborne",
+    "Windshaper Skyborne"
+   ],
+   "start": "Turak Runetotem, Thunder Bluff (94913) / Sheldras Moontree, Stormwind (94914)",
+   "zone": "Moonglade",
+   "reward": "Teleport: Moonglade (on accept)",
+   "steps": [
+    "Accept to learn the teleport",
+    "Hand in to Dendrite Starblaze, Nighthaven"
+   ],
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/skyborne-druid-quests/"
+   ],
+   "unconfirmed": true,
+   "note": ""
+  },
+  {
+   "key": "cure_poison",
+   "name": "Lessons Anew → The Principal Source → Gathering the Cure → Curing the Sick → Power over Poison",
+   "id": 6130,
+   "level": 14,
+   "faction": "Horde",
+   "races": [
+    "Tauren",
+    "Windshaper Skyborne"
+   ],
+   "start": "Turak Runetotem, Elder Rise, Thunder Bluff (76.5,27.6)",
+   "zone": "Moonglade, The Barrens",
+   "reward": "Cure Poison",
+   "steps": [
+    "Lessons Anew (6126): Dendrite Starblaze, Moonglade",
+    "The Principal Source (6127): fill the sampler at Dreadmist Peak pool (48.4,19.0), hand in to Tonga Runetotem, Crossroads",
+    "Gathering the Cure (6128): 5 Earthroot + 5 Kodo Horn from Lost Barrens Kodos",
+    "Curing the Sick (6129): cure 10 Sickly Gazelles",
+    "Power over Poison (6130): back to Turak"
+   ],
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/"
+   ],
+   "unconfirmed": true,
+   "note": "Alliance IDs 6121-6125 (Darkshore)."
+  },
+  {
+   "key": "aquatic_form",
+   "name": "A Lesson to Learn → Trial of the Lake → Trial of the Sea Lion → Aquatic Form",
+   "id": 31,
+   "level": 16,
+   "faction": "Horde",
+   "races": [
+    "Tauren",
+    "Windshaper Skyborne"
+   ],
+   "start": "Turak Runetotem, Thunder Bluff",
+   "zone": "Moonglade, Silverpine Forest, The Barrens",
+   "reward": "Aquatic Form; Idol of Shifting Tides (263411)",
+   "steps": [
+    "A Lesson to Learn (27): Dendrite Starblaze",
+    "Trial of the Lake (28): Shrine Bauble in Lake Elune'ara, use at Shrine of Remulos (5 min limit)",
+    "Trial of the Sea Lion (30): lockbox off Silverpine (29.6,29.5) and Sludge Fen lake bottom (56.7,8.3)",
+    "Combine halves at the Shrine, Aquatic Form (31): back to Turak"
+   ],
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ],
+   "unconfirmed": false,
+   "note": "Alliance IDs 26, 29, 272, 5061 (Westfall and Darkshore). Icy Veins suggests starting at 18-20."
+  },
+  {
+   "key": "cat_form",
+   "name": "The Great Cat Spirit chain",
+   "id": 98340,
+   "level": 20,
+   "faction": "Horde",
+   "races": [
+    "Tauren",
+    "Windshaper Skyborne"
+   ],
+   "start": "Turak Runetotem, Elder Rise, Thunder Bluff (76.6,27.6)",
+   "zone": "Moonglade",
+   "reward": "Cat Form, Claw, Prowl, Rip",
+   "steps": [
+    "The Great Cat Spirit (98340): to Dendrite Starblaze, Nighthaven (56.2,30.5)",
+    "The Great Windborne Cat Spirit (98341): Avatar of Saeyleenan, south Moonglade (44.0,73.5)",
+    "The Great Windborne Cat Spirit (98404): click the statue for a stealth buff, take 3 relics in Stormrage Barrow Den (71.8,61.9)",
+    "Blessings of the Great Windborne Cat Spirit (98738): back to Dendrite",
+    "Return to Turak Runetotem (final quest: \"Back to Thunder Bluff\" 5932 per Warcraft Tavern, \"To Thunder Bluff\" 98362 per wiki)"
+   ],
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://warcraft.wiki.gg/wiki/To_Thunder_Bluff"
+   ],
+   "unconfirmed": false,
+   "note": "New in Forever. Alliance start 98393 (Mathrengyl Bearwalker, Darnassus). Icy Veins says pick up 98340 in south Moonglade (conflict)."
+  },
+  {
+   "key": "sunken_temple",
+   "name": "Sunken Temple Druid chain",
+   "id": null,
+   "level": 50,
+   "faction": "Both",
+   "races": [
+    "Tauren",
+    "NightElf",
+    "High Order Skyborne",
+    "Windshaper Skyborne"
+   ],
+   "start": "Thunder Bluff (Horde) / Darnassus (Alliance)",
+   "zone": "Un'Goro Crater, Sunken Temple",
+   "reward": "Choice of three rare items (one per spec)",
+   "steps": [
+    "Un'Goro south-east (71,76)",
+    "Collect pod and Stinger items",
+    "Hibernate an elite Devilsaur and use the item",
+    "Kill Atal'alarion in Sunken Temple"
+   ],
+   "sources": [
+    "https://www.icy-veins.com/wow-forever/druid-class-quests"
+   ],
+   "unconfirmed": true,
+   "note": ""
+  }
+ ],
+ "specs": [
+  {
+   "key": "balance",
+   "name": "Balance",
+   "role": "Ranged damage",
+   "plays": [
+    "You stand back and cast Nature and Arcane spells.",
+    "Wrath is cheap and builds Eclipse charges that make your next Starfires faster.",
+    "Keep Moonfire and Insect Swarm ticking on your target.",
+    "At 40 the Moonkin Form talent gives your raid 3% crit."
+   ],
+   "shines": "Ranged damage with good mana, plus a raid crit buff.",
+   "weapons": [
+    {
+     "levels": "1-60",
+     "text": "Staves with spell power (Staff of Westfall, Gnarled Necromancer's Staff, Odo's Ley Staff while leveling)."
+    }
+   ],
+   "buttons": [
+    "Wrath",
+    "Moonfire",
+    "Insect Swarm",
+    "Starfire"
+   ],
+   "leveling": "Works, but guides say Feral is faster.",
+   "sources": [
+    "https://www.icy-veins.com/wow-forever/druid-class-overview",
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://www.icy-veins.com/wow-forever/balance-druid-leveling",
+    "https://www.warcrafttavern.com/forever/guides/druid/"
+   ]
+  },
+  {
+   "key": "feral_cat",
+   "name": "Feral (Cat)",
+   "role": "Melee damage",
+   "plays": [
+    "You fight in Cat Form with energy and combo points.",
+    "Claw (or Shred from behind) builds points; Rip and Ferocious Bite spend them.",
+    "Keep the Rake bleed up and use Shifting Power when energy is low.",
+    "Prowl and Dash keep you moving with little downtime."
+   ],
+   "shines": "Solo leveling and melee damage in groups.",
+   "weapons": [
+    {
+     "levels": "1-60",
+     "text": "Only weapon DPS, stats and effects matter (speed does not). Two-handers like Ironforge Greathammer, Hammer of Orgrimmar, Manual Crowd Pummeler."
+    },
+    {
+     "levels": "20-60",
+     "text": "Polearms can be trained from 20."
+    }
+   ],
+   "buttons": [
+    "Claw",
+    "Rake",
+    "Rip",
+    "Ferocious Bite"
+   ],
+   "leveling": "Recommended leveling spec (Warcraft Tavern, Icy Veins, method.gg, Mobalytics).",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://www.icy-veins.com/wow-forever/feral-druid-leveling",
+    "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents",
+    "https://mobalytics.gg/wow-forever/classes/druid-leveling-guide"
+   ]
+  },
+  {
+   "key": "feral_bear",
+   "name": "Feral (Bear)",
+   "role": "Tank",
+   "plays": [
+    "You tank in Bear or Dire Bear Form using rage.",
+    "Stack Lacerate to 5 and keep Demoralizing Roar up.",
+    "Use Primal Bite on cooldown, Swipe for groups, Maul for one target.",
+    "No block or parry: you rely on armor and health."
+   ],
+   "shines": "Dungeon and raid tanking; strong threat (115% bonus).",
+   "weapons": [
+    {
+     "levels": "1-60",
+     "text": "Same as cat: weapon DPS sets your damage."
+    }
+   ],
+   "buttons": [
+    "Lacerate",
+    "Primal Bite",
+    "Swipe",
+    "Maul"
+   ],
+   "leveling": "Bear leveling works when pulling several mobs; most guides prefer cat.",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://www.warcrafttavern.com/forever/guides/druid/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696"
+   ]
+  },
+  {
+   "key": "restoration",
+   "name": "Restoration",
+   "role": "Healer",
+   "plays": [
+    "You heal with heals over time.",
+    "Rejuvenation and Regrowth stack with other Druids and can crit.",
+    "Swiftmend is an instant heal that keeps the HoT.",
+    "Wild Growth heals a whole party."
+   ],
+   "shines": "Group healing in dungeons and raids.",
+   "weapons": [
+    {
+     "levels": "1-60",
+     "text": "Healing or spell staves (Healer's Staff, Spine of the Devourer while leveling)."
+    }
+   ],
+   "buttons": [
+    "Rejuvenation",
+    "Regrowth",
+    "Swiftmend",
+    "Healing Touch"
+   ],
+   "leveling": "Not recommended for leveling; use Feral or Balance and heal dungeons anyway.",
+   "sources": [
+    "https://www.icy-veins.com/wow-forever/druid-class-overview",
+    "https://www.icy-veins.com/wow-forever/restoration-druid-leveling",
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "name": "Gart Mistrunner",
+   "faction": "Horde",
+   "place": "Red Cloud Mesa, Mulgore (starting area)",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Gennia Runetotem",
+   "faction": "Horde",
+   "place": "Bloodhoof Village, Mulgore",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Hana Lighthoof",
+   "faction": "Horde",
+   "place": "Camp Gev'rek, Mulgore (new)",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Turak Runetotem",
+   "faction": "Horde",
+   "place": "Elder Rise, Thunder Bluff",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Sheal Runetotem",
+   "faction": "Horde",
+   "place": "Elder Rise, Thunder Bluff",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Kym Wildmane",
+   "faction": "Horde",
+   "place": "Elder Rise, Thunder Bluff",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Jannos Lighthoof",
+   "faction": "Horde",
+   "place": "Camp Mojache, Feralas",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Loganaar",
+   "faction": "Both",
+   "place": "Nighthaven, Moonglade",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Mardant Strongoak",
+   "faction": "Alliance",
+   "place": "Shadowglen, Teldrassil (starting area)",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Kal",
+   "faction": "Alliance",
+   "place": "Dolanaar, Teldrassil",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Mathrengyl Bearwalker",
+   "faction": "Alliance",
+   "place": "Cenarion Enclave, Darnassus",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Denatharion",
+   "faction": "Alliance",
+   "place": "Cenarion Enclave, Darnassus",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Fylerian Nightwing",
+   "faction": "Alliance",
+   "place": "Cenarion Enclave, Darnassus",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Golhine the Hooded",
+   "faction": "Alliance",
+   "place": "Talonbranch Glade, Felwood",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Maldryn",
+   "faction": "Alliance",
+   "place": "The Park, Stormwind",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Sheldras Moontree",
+   "faction": "Alliance",
+   "place": "The Park, Stormwind",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Theridran",
+   "faction": "Alliance",
+   "place": "The Park, Stormwind",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Alfina Nightgaze",
+   "faction": "Alliance",
+   "place": "The Sky Enclave, Dalaran (new)",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Xyton Silverwind",
+   "faction": "Both",
+   "place": "Thendal Village, Zephras Isle",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Naeluna Swiftmend",
+   "faction": "Both",
+   "place": "Shen'dar Village, Zephras Isle",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "name": "Lotheluum Starbreeze",
+   "faction": "Both",
+   "place": "Valanaar, Zephras Isle",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  }
+ ],
+ "leveling": {
+  "Tauren": [
+   {
+    "zone": "Mulgore",
+    "levels": "1-10",
+    "note": "Start at Red Cloud Mesa (Gart Mistrunner)"
+   },
+   {
+    "zone": "The Barrens",
+    "levels": "10-25",
+    "note": "Bear Form quest stone is west of Camp Taurajo"
+   },
+   {
+    "zone": "Stonetalon Mountains",
+    "levels": "15-25",
+    "note": ""
+   },
+   {
+    "zone": "Ashenvale",
+    "levels": "18-30",
+    "note": ""
+   },
+   {
+    "zone": "Hillsbrad Foothills",
+    "levels": "20-30",
+    "note": ""
+   },
+   {
+    "zone": "Thousand Needles",
+    "levels": "25-35",
+    "note": ""
+   },
+   {
+    "zone": "Desolace",
+    "levels": "30-40",
+    "note": ""
+   },
+   {
+    "zone": "Arathi Highlands / Stranglethorn Vale",
+    "levels": "30-45",
+    "note": ""
+   },
+   {
+    "zone": "Dustwallow Marsh / Badlands / Swamp of Sorrows / Riverglades",
+    "levels": "35-45",
+    "note": ""
+   },
+   {
+    "zone": "Tanaris / Feralas / The Hinterlands",
+    "levels": "40-50",
+    "note": ""
+   },
+   {
+    "zone": "Searing Gorge",
+    "levels": "45-50",
+    "note": ""
+   },
+   {
+    "zone": "Un'Goro Crater / Felwood / Azshara",
+    "levels": "45-55",
+    "note": ""
+   },
+   {
+    "zone": "Burning Steppes / Western Plaguelands",
+    "levels": "50-58",
+    "note": ""
+   },
+   {
+    "zone": "Winterspring / Silithus / Eastern Plaguelands",
+    "levels": "53-60",
+    "note": ""
+   },
+   {
+    "zone": "Mount Hyjal",
+    "levels": "60",
+    "note": "Warcraft Tavern minimum 60"
+   }
+  ],
+  "NightElf": [
+   {
+    "zone": "Teldrassil",
+    "levels": "1-10",
+    "note": "Start at Shadowglen (Mardant Strongoak)"
+   },
+   {
+    "zone": "Darkshore",
+    "levels": "10-20",
+    "note": "Bear Form quest cave east of Auberdine"
+   },
+   {
+    "zone": "Ashenvale",
+    "levels": "18-30",
+    "note": ""
+   },
+   {
+    "zone": "Duskwood",
+    "levels": "18-30",
+    "note": ""
+   },
+   {
+    "zone": "Wetlands",
+    "levels": "20-30",
+    "note": ""
+   },
+   {
+    "zone": "Thousand Needles",
+    "levels": "25-35",
+    "note": ""
+   },
+   {
+    "zone": "Desolace",
+    "levels": "30-40",
+    "note": ""
+   },
+   {
+    "zone": "Arathi Highlands / Stranglethorn Vale",
+    "levels": "30-45",
+    "note": ""
+   },
+   {
+    "zone": "Dustwallow Marsh / Badlands / Swamp of Sorrows / Riverglades",
+    "levels": "35-45",
+    "note": ""
+   },
+   {
+    "zone": "Tanaris / Feralas / The Hinterlands",
+    "levels": "40-50",
+    "note": ""
+   },
+   {
+    "zone": "Un'Goro Crater / Felwood / Azshara",
+    "levels": "45-55",
+    "note": ""
+   },
+   {
+    "zone": "Burning Steppes / Western Plaguelands",
+    "levels": "50-58",
+    "note": ""
+   },
+   {
+    "zone": "Winterspring / Silithus / Eastern Plaguelands",
+    "levels": "53-60",
+    "note": ""
+   }
+  ],
+  "Skyborne": [
+   {
+    "zone": "Zephras Isle",
+    "levels": "1-12",
+    "note": ""
+   }
+  ],
+  "sources": [
+   "https://www.icy-veins.com/wow-forever/news/not-sure-where-to-level-in-wow-forever-heres-every-zone-from-1-to-60/",
+   "https://www.icy-veins.com/wow-forever/feral-druid-leveling",
+   "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+  ]
+ },
+ "races": [
+  {
+   "race": "Tauren",
+   "faction": "Horde",
+   "sources": [
+    "https://foreverguide.net/classes/druid/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://www.warcrafttavern.com/forever/guides/druid/"
+   ]
+  },
+  {
+   "race": "Windshaper Skyborne",
+   "faction": "Horde",
+   "sources": [
+    "https://foreverguide.net/classes/druid/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://www.warcrafttavern.com/forever/guides/druid/"
+   ]
+  },
+  {
+   "race": "Night Elf",
+   "faction": "Alliance",
+   "sources": [
+    "https://foreverguide.net/classes/druid/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://www.warcrafttavern.com/forever/guides/druid/"
+   ]
+  },
+  {
+   "race": "High Order Skyborne",
+   "faction": "Alliance",
+   "sources": [
+    "https://foreverguide.net/classes/druid/",
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://www.warcrafttavern.com/forever/guides/druid/"
+   ]
+  }
+ ],
+ "hotfixes": [
+  {
+   "date": "2026-11-02",
+   "text": "Launch notes: Lacerate becomes a talent; Ferocious Bite new rank 1 at 24; bear threat 115%; Poised at 32; Shred/Claw/Ravage weapon damage up; Rip/Rake/Bite/Pounce +25%; Starfire +40%; Berserk removed; Primal Bite and Shifting Power are row-7 capstones; Bloom replaces Gift of the Earthmother; Swiftmend needs your own HoT; Wild Growth 3 s cast.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2360696"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "text": "Lotheluum Starbreeze (Zephras Isle) now trains Druids.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "text": "Bloom heals correctly; Bear Form, Ravage and Swiftmend tooltips fixed; Shadowmelded Night Elf Druids no longer get Ravage/Pounce.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "text": "Cooldown Manager hides Berserk, shows Lacerate; Idol of Ferocity tooltip; Feral Charge (Cat) enters combat at once; Natural Instinct works with Lacerate and Pounce; Pounce stun debuff visible.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "text": "Omen of Clarity works after a spec swap; Nature's Swiftness makes Wild Growth instant.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "text": "Rend and Tear works on the Pounce bleed.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "text": "Wild Growth cannot be cast while moving; coefficient 6.6% (was 3.3%).",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "text": "Wild Growth ranks go on cooldown; Genesis boosts the Pounce bleed.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "text": "Feralheart 4-piece grants 4 energy per second for 5 s.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "text": "Hurricane final hit fixed. Balance: Starlight Wrath (was Improved Wrath, also -0.5 s Starfire), Moon and Stars (was Improved Moonfire), Improved Starfire 2 points (refund if 3+), Eclipse +7/13/20% Wrath crit, Dreamstate replaces Moonfury, Moonkin Form +10% Arcane/Nature damage, Genesis boosts Hurricane and Tranquility.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "text": "Demoralizing Roar tags mobs; Feral Charge (Cat) no longer breaks Prowl on no path. All classes: Stamina 15 health per point above 20; food/bandage/potion healing +25%; drink mana +25%.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "text": "Natural Reaction dodge 2-10%; Thick Hide 1/2/3 armor per level; Lacerate 20% weapon damage per stack; threat multipliers: Maul 1.2, Lacerate 1.5 (hit) / 2.3 (bleed), Primal Bite 2.1.",
+   "sources": [
+    "https://us.forums.blizzard.com/en/wow/t/2403040",
+    "https://us.forums.blizzard.com/en/wow/t/2438971"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "what": "Shifting Power cooldown",
+   "a": "8 sec (Icy Veins DB 1322605, Icy Veins overview)",
+   "b": "16 sec base, 8 with Improved Shifting Power (Blizzard Oct 1 notes, deep dive)",
+   "sources": [
+    "https://db.icy-veins.com/wow-forever/spells/1322605",
+    "https://www.icy-veins.com/wow-forever/druid-class-overview",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid"
+   ]
+  },
+  {
+   "what": "Cat Form chain start and final quest",
+   "a": "Warcraft Tavern: start at city trainer; final \"Back to Thunder Bluff\" 5932 / \"Back to Darnassus\" 5931",
+   "b": "Icy Veins: pick up 98340 from the giver in south Moonglade; wiki: final \"To Thunder Bluff\" (98362) / \"To Darnassus\"",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests",
+    "https://warcraft.wiki.gg/wiki/To_Thunder_Bluff"
+   ]
+  },
+  {
+   "what": "Skyborne Bear Form first step",
+   "a": "Warcraft Tavern: The Great Ursera Spirit (94006) from Lotheluum Starbreeze first",
+   "b": "Icy Veins: start at Strength and Mercy (94638) with Urs'endris; trainer optional",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/skyborne-druid-quests/",
+    "https://www.icy-veins.com/wow-forever/druid-class-quests"
+   ]
+  },
+  {
+   "what": "Insect Swarm first level",
+   "a": "20 (Icy Veins DB 5570)",
+   "b": "25 (Warcraft Tavern, talent points)",
+   "sources": [
+    "https://db.icy-veins.com/wow-forever/spells/5570",
+    "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+   ]
+  },
+  {
+   "what": "Claw 1082 rank label",
+   "a": "Tooltip \"Rank 1\"",
+   "b": "\"At a Glance\" box \"Rank 3\" (same page)",
+   "sources": [
+    "https://db.icy-veins.com/wow-forever/spells/1082"
+   ]
+  },
+  {
+   "what": "Cat Form attack power",
+   "a": "120 plus Agility (endgametools)",
+   "b": "12 plus Agility (wiki)",
+   "sources": [
+    "https://endgametools.com/en/wow-forever/spells/druid",
+    "https://warcraft.wiki.gg/wiki/Cat_Form"
+   ]
+  },
+  {
+   "what": "Energy regeneration",
+   "a": "Continuous (wowfdb, gamer-guides via Rogue research)",
+   "b": "2 s ticks predicted by some Forever addons; Icy Veins only says 10 energy per second",
+   "sources": [
+    "/home/tim/Projects/forever-rogue/research/TRIM-PLAN.md",
+    "https://www.icy-veins.com/wow-forever/feral-druid-leveling"
+   ]
+  },
+  {
+   "what": "Swiftmend wording",
+   "a": "foreverguide: \"only consumes your own\" HoTs",
+   "b": "Blizzard: requires your own HoT and does not consume it",
+   "sources": [
+    "https://foreverguide.net/classes/druid/",
+    "https://us.forums.blizzard.com/en/wow/t/2360696",
+    "https://us.forums.blizzard.com/en/wow/t/2403040"
+   ]
+  },
+  {
+   "what": "Revive / Growl IDs on Warcraft Tavern",
+   "a": "Revive 1237951, Growl 1853",
+   "b": "Icy Veins DB: 1237951 is Revive rank 5; 1853 is a Hunter pet spell. Use Revive 437138 (rank 1) and Growl 6795",
+   "sources": [
+    "https://www.warcrafttavern.com/forever/guides/druid/",
+    "https://www.warcrafttavern.com/forever/guides/skyborne-druid-quests/",
+    "https://db.icy-veins.com/wow-forever/spells/437138",
+    "https://db.icy-veins.com/wow-forever/spells/6795"
+   ]
+  }
+ ],
+ "gaps": [
+  "Feral attack power on weapons in Forever (no source).",
+  "Ferocious Bite rank 1 (level 24) spell ID.",
+  "Lacerate rank 1/2 spell IDs and talent level.",
+  "Horde quest IDs for Heeding the Call and Great Bear Spirit.",
+  "Whether GetShapeshiftForm() and own auras are secret in combat.",
+  "Energy ticks (2 s) vs continuous regen for cats.",
+  "Teleport: Moonglade cooldown (none listed).",
+  "Shapeshift mana costs as numbers (only % of base mana sourced).",
+  "Wowhead Forever Druid guides could not be read.",
+  "Feral weapon skill choice at level 1 per race (only faction defaults sourced)."
+ ],
+ "api": {
+  "default_ui_mana_in_forms": false,
+  "default_ui_mana_in_forms_basis": "Forever UI source 1.60.1.71346: ALT_POWER_BAR_PAIR_DISPLAY_INFO.DRUID only maps LunarPower->Mana; PRD mana bar only for SPEC_DRUID_BALANCE. Needs in-game check.",
+  "UnitPower": "SecretWhenUnitPowerRestricted; pass to StatusBar:SetValue, no arithmetic in combat",
+  "GetComboPoints": "GetComboPoints(\"player\",\"target\"); SecretWhenUnitPowerRestricted; combo points stored on target; event COMBO_TARGET_CHANGED",
+  "shapeshift": "GetNumShapeshiftForms, GetShapeshiftFormInfo, GetShapeshiftFormCooldown; events UPDATE_SHAPESHIFT_FORM, UPDATE_SHAPESHIFT_FORMS, UPDATE_SHAPESHIFT_COOLDOWN, UPDATE_SHAPESHIFT_USABLE",
+  "energy_ticks": null,
+  "sources": [
+   "https://github.com/Gethe/wow-ui-source/tree/forever",
+   "https://github.com/Tautellini/TautelliniAddons/blob/main/docs/forever-addon-development.md",
+   "https://www.curseforge.com/wow/addons/druid-power-bars",
+   "https://www.curseforge.com/projects/1741632"
+  ]
+ }
+}
