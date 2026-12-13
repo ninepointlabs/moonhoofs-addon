@@ -1,0 +1,242 @@
+{
+  "_about": "The addon's own text on top of parts/druid.json: What's new, form tips, Moonglade, assumptions. Every fact here cites its sources (keys in research/sources.md). tools/build_data.py merges both into Data/*.lua.",
+  "changes": [
+    {
+      "date": "2026-12-12",
+      "title": "Moonhoof's Addon v0.1.0",
+      "text": "First version: Form HUD (mana in Bear and Cat Form, energy, combo points, rage, shifts left, can't-shift-back warning), buff button for Mark of the Wild and Thorns, cooldowns, consumables bar with Rebirth seeds, reminders, trainer note, and Learn the Druid (specs, forms, class quests, buffs and reagents). Every feature has its own switch."
+    }
+  ],
+  "form_tips": [
+    {
+      "text": "Every shift triggers the global cooldown. Shifting into a form costs mana; leaving a form for caster form is free.",
+      "sources": [
+        "https://www.warcrafttavern.com/forever/guides/druid-forms/"
+      ]
+    },
+    {
+      "text": "In a form you can still drink potions, use most consumables, open doors and use racials such as War Stomp and Shadowmeld. Forms can't be disarmed.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+        "https://www.warcrafttavern.com/forever/guides/druid-forms/",
+        "https://us.forums.blizzard.com/en/wow/t/2360696"
+      ]
+    },
+    {
+      "text": "In Bear and Cat Form your auto-attack uses your weapon's damage per second, so for Feral look at weapon DPS and stats, not speed. Weapon stones and weapon effects work in form.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid",
+        "https://www.icy-veins.com/wow-forever/feral-druid-leveling"
+      ]
+    },
+    {
+      "text": "Tiger's Fury is gone. Furor gives you back energy when you return to Cat Form, and the Shifting Power talent (level 40) gives 40 energy for the cost of Cat Form. It can't be used at full energy.",
+      "sources": [
+        "https://us.forums.blizzard.com/en/wow/t/2360696",
+        "https://warcraft.wiki.gg/wiki/Furor"
+      ]
+    },
+    {
+      "text": "Blizzard's own player frame shows only one power bar, so in Bear and Cat Form you don't see your mana. The Form HUD shows it.",
+      "sources": [
+        "https://github.com/Gethe/wow-ui-source/tree/forever",
+        "https://www.curseforge.com/wow/addons/druid-power-bars"
+      ]
+    },
+    {
+      "text": "Travel Form at 30 is ten levels before a mount, works outdoors only, and lets you gather herbs and pick up quest items without leaving it.",
+      "sources": [
+        "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+      ]
+    },
+    {
+      "text": "The Idol of Shifting Tides from the Aquatic Form quests cuts the mana cost of shifting by 40.",
+      "sources": [
+        "https://db.icy-veins.com/wow-forever/items/263411",
+        "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+      ]
+    }
+  ],
+  "moonglade": {
+    "text": "You learn Teleport: Moonglade at 10 from the Bear Form quest chain. It has a 10 second cast and can't be cast in a form. To get back, Nighthaven has a flight master to Thunder Bluff or Darnassus; set your hearthstone before you go.",
+    "sources": [
+      "https://db.icy-veins.com/wow-forever/spells/18960",
+      "https://www.warcrafttavern.com/forever/guides/druid-leveling/",
+      "https://www.icy-veins.com/wow-forever/druid-class-quests"
+    ]
+  },
+  "assumptions": [
+    "The buff button never casts a rank more than 10 levels above the target's level (the same rule as Parzelle's Addon); it casts by name, your highest rank, otherwise.",
+    "Buff food stat order per spec is in broad strokes: Feral Agility, Strength, Stamina; Balance spell power, Intellect; Restoration healing and mana regeneration.",
+    "Feral gets a sharpening stone or weightstone on the consumables bar, Balance and Restoration a spell oil.",
+    "Mana, energy, rage and combo points are read from the game. In combat, when Forever hides them, the bars still draw (the game does it) but the numbers and shifts left say hidden.",
+    "No energy tick spark: sources disagree on whether Forever energy comes in 2 second ticks.",
+    "Form buttons are off by default because Blizzard's stance bar already holds your forms."
+  ],
+  "gaps": [],
+  "conflicts": [],
+  "overrides": {
+    "spells": {
+      "Teleport: Moonglade": {
+        "how": "quest"
+      },
+      "Cure Poison": {
+        "how": "quest"
+      },
+      "Claw": {
+        "how": "quest"
+      },
+      "Rip": {
+        "how": "quest"
+      },
+      "Prowl": {
+        "how": "quest"
+      },
+      "Maul": {
+        "how": "quest"
+      },
+      "Growl": {
+        "how": "quest"
+      },
+      "Gift of the Wild": {
+        "how": "book"
+      },
+      "Insect Swarm": {
+        "how": "talent"
+      },
+      "Swiftmend": {
+        "how": "talent"
+      },
+      "Wild Growth": {
+        "how": "talent"
+      },
+      "Feral Charge": {
+        "how": "talent"
+      },
+      "Lacerate": {
+        "how": "talent"
+      },
+      "Primal Bite": {
+        "how": "talent"
+      },
+      "Shifting Power": {
+        "how": "talent"
+      },
+      "Moonkin Form": {
+        "how": "talent"
+      },
+      "Tiger's Fury": {
+        "how": "removed"
+      }
+    },
+    "quests": {
+      "bear_form": {
+        "name": "Bear Form: Body and Heart chain"
+      },
+      "bear_form_ne": {
+        "name": "Bear Form: Body and Heart chain",
+        "ids": [
+          6001
+        ]
+      },
+      "bear_form_skyborne": {
+        "name": "Bear Form: Strength and Mercy"
+      },
+      "teleport_skyborne": {
+        "name": "Teleport: Moonglade (Skyborne)"
+      },
+      "cure_poison": {
+        "name": "Cure Poison: Power over Poison chain"
+      },
+      "aquatic_form": {
+        "name": "Aquatic Form: Trial of the Sea Lion chain"
+      },
+      "cat_form": {
+        "name": "Cat Form: The Great Cat Spirit chain",
+        "id": null,
+        "ids": [
+          98362,
+          5932
+        ],
+        "note": "Done is read from the final quest: \"To Thunder Bluff\" 98362 (wiki) or \"Back to Thunder Bluff\" 5932 (Warcraft Tavern); the sources disagree. New in Forever."
+      }
+    }
+  },
+  "extra_quests": [
+    {
+      "key": "cure_poison_ne",
+      "name": "Cure Poison: Power over Poison chain",
+      "ids": [
+        6125
+      ],
+      "level": 14,
+      "faction": "Alliance",
+      "races": [
+        "NightElf",
+        "High Order Skyborne"
+      ],
+      "start": "Darkshore",
+      "zone": "Darkshore",
+      "reward": "Cure Poison",
+      "steps": [
+        "The Alliance version runs through Darkshore (quests 6121 to 6125)."
+      ],
+      "sources": [
+        "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/"
+      ],
+      "unconfirmed": true,
+      "note": "Only the Alliance quest IDs are sourced; the steps are the Horde chain's."
+    },
+    {
+      "key": "aquatic_form_ne",
+      "name": "Aquatic Form: Trial of the Sea Lion chain",
+      "ids": [
+        5061
+      ],
+      "level": 16,
+      "faction": "Alliance",
+      "races": [
+        "NightElf",
+        "High Order Skyborne"
+      ],
+      "start": "Your Druid trainer in Darnassus",
+      "zone": "Moonglade, Westfall, Darkshore",
+      "reward": "Aquatic Form; Idol of Shifting Tides (263411)",
+      "steps": [
+        "A Lesson to Learn (26)",
+        "Trial of the Lake (29)",
+        "Trial of the Sea Lion (272): Westfall and Darkshore",
+        "Aquatic Form (5061)"
+      ],
+      "sources": [
+        "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/",
+        "https://www.icy-veins.com/wow-forever/druid-class-quests"
+      ],
+      "unconfirmed": false
+    },
+    {
+      "key": "cat_form_ne",
+      "name": "Cat Form: The Great Cat Spirit chain",
+      "ids": [],
+      "level": 20,
+      "faction": "Alliance",
+      "races": [
+        "NightElf",
+        "High Order Skyborne"
+      ],
+      "start": "Mathrengyl Bearwalker, Darnassus (98393)",
+      "zone": "Moonglade",
+      "reward": "Cat Form, Claw, Prowl, Rip",
+      "steps": [
+        "The Great Cat Spirit (98393) to Dendrite Starblaze, Nighthaven",
+        "Same Moonglade steps as the Horde chain",
+        "Back to Darnassus (final quest ID not sourced: mark it done yourself)"
+      ],
+      "sources": [
+        "https://www.warcrafttavern.com/forever/guides/druid-cat-form-quests/",
+        "https://www.icy-veins.com/wow-forever/druid-class-quests"
+      ],
+      "unconfirmed": true
+    }
+  ]
+}

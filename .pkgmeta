@@ -1,0 +1,9 @@
+package-as: MoonhoofsAddon
+
+ignore:
+  - README.md
+  - STATUS.md
+  - research
+  - docs
+  - tools
+  - tests

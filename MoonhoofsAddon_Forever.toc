@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: Moonhoof's Addon
+## Notes: What a young Druid uses while playing WoW Forever: mana in Bear and Cat Form, a buff button for Mark of the Wild and Thorns, a consumables bar, cooldowns, reminders and simple guides to the specs, forms and class quests. Every feature has its own switch.
+## Author: Nine Point Labs
+## Version: @project-version@
+## X-Website: https://github.com/ninepointlabs/moonhoofs-addon
+## Category: Class
+## IconTexture: Interface\Icons\Ability_Druid_TravelForm
+## AddonCompartmentFunc: MoonhoofsAddon_OnCompartmentClick
+## SavedVariables: MoonhoofsAddonDB
+## SavedVariablesPerCharacter: MoonhoofsAddonCharDB
+
+Core\Init.lua
+Data\Meta.lua
+Data\Spells.lua
+Data\Druid.lua
+Data\Notes.lua
+Core\Spec.lua
+Core\Features.lua
+Core\DB.lua
+Modules\Auras.lua
+Core\DualSpec.lua
+Modules\Progress.lua
+Modules\Druid.lua
+Modules\Buffs.lua
+Modules\Consumables.lua
+Modules\Reminders.lua
+Modules\Training.lua
+UI\Widgets.lua
+UI\Main.lua
+UI\Panels\Home.lua
+UI\Panels\Learn.lua
+UI\Panels\Options.lua
+UI\Toast.lua
+UI\DruidBar.lua
+UI\BuffButton.lua
+UI\FormButtons.lua
+UI\CooldownCells.lua
+UI\ConsumablesBar.lua
+UI\FormHud.lua
+UI\Minimap.lua
+Core\Boot.lua
