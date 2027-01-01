@@ -1,201 +1,302 @@
--- The buff queue behind the buff button: one next cast at a time.
---
---   1. You: Mark of the Wild, then Thorns (if "Thorns on me" is on).
---   2. Your group (party1-4, or raid members in a raid): Mark of the Wild,
---      then Thorns if "Thorns on my group" is on.
---   3. Your target, if it's a friendly player: Mark of the Wild.
---
--- A buff counts as needed when it's missing or has less time left than the
--- warning time. Gift of the Wild on someone counts as Mark of the Wild.
---
--- Rules it keeps (Blizzard's, and Forever's):
---   * Nothing casts here. UI/BuffButton.lua is a secure button; every cast is
---     your click or key press.
---   * Nothing is read in combat: Forever hides other units' auras in combat,
---     and the secure button can't be re-aimed then anyway.
---   * A rank has to land: never more than 10 levels above the target's level
---     (the same rule Parzelle's Addon uses for Arcane Intellect).
---   * Only spells you know; dead, offline or out-of-range players are skipped.
+-- Smart buff planner for Mark of the Wild and Thorns.
+-- If the buff is missing or expiring on the player, targets @player.
+-- If active on the player, finds the closest eligible friendly unit in range
+-- across group/raid, mouseover, target, focus, and visible friendly nameplates
+-- (plus friendly pets when enabled). When solo with no visible eligible ally
+-- and driveby is on, falls back to /targetfriendplayer out of combat.
 local _, ns = ...
 
 local Buffs = {}
 ns.Buffs = Buffs
 
-Buffs.RANK_REACH = 10
-Buffs.RECENT_SECONDS = 4
+Buffs.ORDER = { "motw", "thorns" }
 
 Buffs.SPELLS = {
-    { key = "motw", spell = "Mark of the Wild", names = { "Mark of the Wild", "Gift of the Wild" }, label = "Mark of the Wild" },
-    { key = "thorns", spell = "Thorns", names = { "Thorns" }, label = "Thorns" },
+    motw = {
+        key = "motw",
+        spell = "Mark of the Wild",
+        short = "Mark",
+        icon = "Interface\\Icons\\Spell_Nature_Regeneration",
+        satisfiedBy = { "Mark of the Wild", "Gift of the Wild" },
+        minLevel = 1,
+    },
+    thorns = {
+        key = "thorns",
+        spell = "Thorns",
+        short = "Thorns",
+        icon = "Interface\\Icons\\Spell_Nature_Thorns",
+        satisfiedBy = { "Thorns" },
+        minLevel = 6,
+    },
 }
-Buffs.BY_KEY = {}
-for _, b in ipairs(Buffs.SPELLS) do Buffs.BY_KEY[b.key] = b end
 
-local recent = {} -- "guid:key" -> GetTime() of our last cast
+function Buffs.CheckUnitAura(unit, spec, refreshSeconds)
+    local A = ns.Auras
+    local refresh = tonumber(refreshSeconds) or 0
+    local sawUnknown = false
+    local bestExpiring = nil
 
-local function cfg() return ns.db.char.buffs end
-local Safe = function(...) return ns.Auras.Safe(...) end
-local secret = function(v) return ns.Auras.IsSecret(v) end
-
--- ---------------------------------------------------------------------------
--- Pure helpers (tested headless)
-
--- Highest rank whose learn level is <= your level and reaches the target.
--- Returns a rank number, or nil = cast by name (the highest you know).
-function Buffs.RankFor(levels, casterLevel, targetLevel)
-    if not levels or #levels == 0 then return nil end
-    local top, fit
-    for r, lvl in ipairs(levels) do
-        if lvl <= casterLevel then
-            top = r
-            if not targetLevel or lvl <= targetLevel + Buffs.RANK_REACH then fit = r end
-        end
-    end
-    if not top or fit == top then return nil end
-    return fit or 1
-end
-
-function Buffs.CastName(spell, rank)
-    if rank then return ("%s(Rank %d)"):format(spell, rank) end
-    return spell
-end
-
--- State from aura data: "up", "expiring", "missing", or nil (can't tell).
-function Buffs.State(found, warnSeconds, now)
-    if found == nil then return nil end
-    if not found then return "missing" end
-    local left = ns.Auras.TimeLeft(found, now)
-    if left and left < warnSeconds then return "expiring", left end
-    return "up", left
-end
-
--- Best state over a family of names (Mark of the Wild / Gift of the Wild).
-function Buffs.FamilyState(unit, names, warnSeconds)
-    local rankOf = { up = 3, expiring = 2, missing = 1 }
-    local best, bestLeft, unknown = nil, nil, false
-    for _, n in ipairs(names) do
-        local st, left = Buffs.State(ns.Auras.Find(unit, n, "HELPFUL"), warnSeconds)
-        if st == nil then unknown = true
-        elseif not best or rankOf[st] > rankOf[best] then best, bestLeft = st, left end
-        if st == "up" then return "up", left end
-    end
-    if best == "expiring" then return best, bestLeft end
-    if unknown then return nil end
-    return best or "missing"
-end
-
--- ---------------------------------------------------------------------------
--- Client
-
-local function unitLevel(unit)
-    local l = Safe(UnitLevel, unit)
-    if type(l) ~= "number" or secret(l) or l <= 0 then return nil end
-    return l
-end
-
--- The cast for a spell on a unit, with a rank that lands.
-function Buffs.Cast(spell, unit)
-    local other = unit and unit ~= "player" and not Safe(UnitIsUnit, unit, "player")
-    local rank = Buffs.RankFor(ns.Progress.RankLevels(spell), UnitLevel("player") or 1, other and unitLevel(unit) or nil)
-    return Buffs.CastName(spell, rank), rank
-end
-
--- In range? true/false, nil = can't tell (then it's tried anyway).
-function Buffs.InRange(spell, unit)
-    if unit == "player" then return true end
-    if C_Spell and C_Spell.IsSpellInRange then
-        local r = Safe(C_Spell.IsSpellInRange, spell, unit)
-        if r ~= nil and not secret(r) then return r and true or false end
-    end
-    return nil
-end
-
-local function usable(unit)
-    if not UnitExists(unit) then return false end
-    if unit ~= "player" then
-        if not Safe(UnitIsPlayer, unit) then return false end
-        if not Safe(UnitCanAssist, "player", unit) then return false end
-        if Safe(UnitIsDeadOrGhost, unit) then return false end
-        if UnitIsConnected and not Safe(UnitIsConnected, unit) then return false end
-    end
-    return true
-end
-
--- Units to look at, in order: you, your group, your target.
-function Buffs.Units()
-    local list = { { unit = "player", who = "self" } }
-    if IsInRaid() then
-        for i = 1, 40 do
-            local u = "raid" .. i
-            if UnitExists(u) and not Safe(UnitIsUnit, u, "player") then table.insert(list, { unit = u, who = "group" }) end
-        end
-    elseif IsInGroup() then
-        for i = 1, 4 do
-            local u = "party" .. i
-            if UnitExists(u) then table.insert(list, { unit = u, who = "group" }) end
-        end
-    end
-    if UnitExists("target") and not Safe(UnitIsUnit, "target", "player") then
-        local inGroup = false
-        for _, e in ipairs(list) do if Safe(UnitIsUnit, e.unit, "target") then inGroup = true end end
-        if not inGroup then table.insert(list, { unit = "target", who = "target" }) end
-    end
-    return list
-end
-
-local function wants(key, who)
-    local c = cfg()
-    if key == "motw" then return who == "self" or (who == "group" and c.motwGroup) or (who == "target" and c.motwTarget) end
-    if key == "thorns" then return (who == "self" and c.thornsSelf) or (who == "group" and c.thornsGroup) end
-    return false
-end
-
--- The queue: { { key, spell, cast, unit, who, state, name } ... } and a reason when empty.
-function Buffs.Queue(now)
-    now = now or GetTime()
-    if InCombatLockdown() then return {}, "in combat" end
-    local warn = (cfg().warnMinutes or 2) * 60
-    local out, anyKnown = {}, false
-    for _, b in ipairs(Buffs.SPELLS) do
-        if ns.Progress.Knows(b.spell) then
-            anyKnown = true
-            for _, e in ipairs(Buffs.Units()) do
-                if wants(b.key, e.who) and usable(e.unit) then
-                    local guid = Safe(UnitGUID, e.unit)
-                    local tag = tostring(guid) .. ":" .. b.key
-                    local justCast = recent[tag] and (now - recent[tag]) < Buffs.RECENT_SECONDS
-                    local st = Buffs.FamilyState(e.unit, b.names, warn)
-                    if (st == "missing" or st == "expiring") and not justCast and Buffs.InRange(b.spell, e.unit) ~= false then
-                        local cast = Buffs.Cast(b.spell, e.unit)
-                        local name = e.unit == "player" and "you" or (Safe(UnitName, e.unit))
-                        if secret(name) then name = nil end
-                        table.insert(out, { key = b.key, spell = b.spell, cast = cast, unit = e.unit, who = e.who, state = st,
-                            name = name, guid = guid, tag = tag })
-                    end
+    for _, auraName in ipairs(spec.satisfiedBy) do
+        local data = A.Find(unit, auraName, "HELPFUL")
+        if data == nil then
+            sawUnknown = true
+        elseif data ~= false then
+            local left = A.TimeLeft(data)
+            if refresh > 0 and left ~= nil and left <= refresh then
+                if not bestExpiring or (left > (bestExpiring.left or -1)) then
+                    bestExpiring = { state = "expiring", data = data, left = left, name = auraName }
                 end
+            else
+                return { state = "active", data = data, left = left, name = auraName }
             end
         end
     end
-    -- You first, then the group, then your target; Mark of the Wild before Thorns within each.
-    local whoOrder = { self = 1, group = 2, target = 3 }
-    local keyOrder = { motw = 1, thorns = 2 }
-    for i, e in ipairs(out) do e.i = i end
-    table.sort(out, function(a, c)
-        if whoOrder[a.who] ~= whoOrder[c.who] then return whoOrder[a.who] < whoOrder[c.who] end
-        if keyOrder[a.key] ~= keyOrder[c.key] then return keyOrder[a.key] < keyOrder[c.key] end
-        return a.i < c.i
-    end)
-    if #out == 0 then return out, anyKnown and "everyone is buffed" or "no buff spells yet" end
-    return out, nil
+
+    if bestExpiring then return bestExpiring end
+    if sawUnknown then return { state = "unknown", data = nil, left = nil, name = nil } end
+    return { state = "missing", data = false, left = nil, name = nil }
 end
 
-function Buffs.MarkCast(e)
-    if e and e.tag then recent[e.tag] = GetTime() end
+function Buffs.CollectCandidates(includePets)
+    local A = ns.Auras
+    local out = {}
+    local seen = {}
+    local order = 0
+
+    local function add(unit, sourcePrio, isNameplate, isPet)
+        if not A.UnitExists(unit) then return end
+        local guid = A.UnitGUID(unit)
+        local shortName, fullName = A.UnitName(unit)
+        local dedupKey = guid or fullName
+        if dedupKey and seen[dedupKey] then
+            return
+        end
+        if dedupKey then seen[dedupKey] = true end
+        order = order + 1
+        table.insert(out, {
+            unit = unit,
+            shortName = shortName,
+            fullName = fullName,
+            sourcePrio = sourcePrio,
+            isNameplate = isNameplate and true or false,
+            isPet = isPet and true or false,
+            order = order,
+        })
+    end
+
+    local inRaid = A.IsInRaid()
+    local inGroup = A.IsInGroup()
+
+    -- Group tokens first so they always beat nameplate tokens in GUID dedup.
+    if inRaid then
+        for i = 1, 40 do add("raid" .. i, 2, false, false) end
+    elseif inGroup then
+        for i = 1, 4 do add("party" .. i, 2, false, false) end
+    end
+
+    -- Direct interactive frames (tie-break priority 1 for mouseover/target).
+    add("mouseover", 1, false, false)
+    add("target", 1, false, false)
+    add("focus", 2, false, false)
+
+    -- Open-world friendly nameplates.
+    for _, npUnit in ipairs(A.NamePlateUnits()) do
+        add(npUnit, 3, true, false)
+    end
+
+    -- Friendly pets when enabled.
+    if includePets then
+        add("pet", 4, false, true)
+        if inRaid then
+            for i = 1, 40 do add("raidpet" .. i, 4, false, true) end
+        elseif inGroup then
+            for i = 1, 4 do add("partypet" .. i, 4, false, true) end
+        end
+    end
+
+    return out
 end
 
--- The macro line for a queue entry: the button's own /cast, never a player macro.
-function Buffs.MacroText(e)
-    if not e then return nil end
-    if e.unit == "player" then return "/cast [@player] " .. e.cast end
-    return ("/cast [@%s,help,nodead] %s"):format(e.unit, e.cast)
+function Buffs.IsUnitEligible(unit, spec, opts)
+    local A = ns.Auras
+    opts = opts or {}
+    if not A.UnitExists(unit) then return false, "missing_unit" end
+    if unit == "player" or A.UnitIsUnit(unit, "player") == true then return false, "self" end
+
+    local isPlayer = A.UnitIsPlayer(unit)
+    if isPlayer ~= true and not opts.isPet then
+        return false, "not_player"
+    end
+
+    if A.UnitIsFriend(unit) ~= true then return false, "hostile" end
+    if A.UnitIsConnected(unit) == false then return false, "offline" end
+    if A.UnitIsDeadOrGhost(unit) ~= false then return false, "dead" end
+    if A.UnitIsVisible(unit) == false then return false, "invisible" end
+
+    local aura = Buffs.CheckUnitAura(unit, spec, opts.refreshSeconds or 0)
+    if aura.state == "active" then return false, "buffed" end
+    if aura.state == "unknown" then return false, "unknown_aura" end
+
+    local inRange = A.InSpellRange(spec.spell, unit)
+    if inRange == false then return false, "oor" end
+    if inRange == nil then return false, "unknown_range" end
+
+    return true, A.DistanceScore(unit)
+end
+
+local function sanitizeTargetName(name)
+    if not name then return "" end
+    local s = tostring(name):gsub("[%c;]", "")
+    return s:match("^%s*(.-)%s*$") or ""
+end
+
+local function selfMacro(spell)
+    return "/cast [@player] " .. spell
+end
+
+local function allyMacro(unit, mod, spell)
+    return ("/cast [mod:%s,@player][@%s,help,nodead][@player] %s"):format(mod, unit, spell)
+end
+
+local function nameplateMacro(fullName, mod, spell, hadTarget)
+    local safeName = sanitizeTargetName(fullName)
+    local restore = hadTarget and "/targetlasttarget" or "/cleartarget"
+    return ("/cast [mod:%s,@player][combat,@player] %s\n/stopmacro [mod:%s][combat]\n/targetexact %s\n/cast [help,nodead] %s\n%s"):format(
+        mod, spell, mod, safeName, spell, restore
+    )
+end
+
+local function drivebyMacro(mod, spell)
+    return ("/cast [mod:%s,@player] %s\n/stopmacro [mod:%s][combat]\n/targetfriendplayer\n/cast [help,nodead] %s"):format(
+        mod, spell, mod, spell
+    )
+end
+
+local function idleMacro(mod, spell)
+    return ("/cast [mod:%s,@player] %s"):format(mod, spell)
+end
+
+function Buffs.Plan(buffKey, opts)
+    local spec = Buffs.SPELLS[buffKey]
+    if not spec then return nil end
+
+    local A = ns.Auras
+    opts = opts or {}
+    local barCfg = (ns.db and ns.db.char and ns.db.char.buffBar) or {}
+    local btnCfg = (ns.db and ns.db.char and ns.db.char[buffKey]) or {}
+
+    local mod = opts.mod or btnCfg.mod or "shift"
+    local refreshSeconds = opts.refreshSeconds
+    if refreshSeconds == nil then refreshSeconds = barCfg.refreshSeconds or 0 end
+    local includePets = opts.includePets
+    if includePets == nil then includePets = barCfg.includePets and true or false end
+    local driveby = opts.driveby
+    if driveby == nil then driveby = (barCfg.driveby ~= false) end
+
+    -- Only treat a spell as unlearned if we can confirm the spellbook is loaded
+    -- (Mark of the Wild is known at level 1).
+    if A.Knows("Mark of the Wild") and not A.Knows(spec.spell) then
+        return {
+            key = buffKey,
+            spec = spec,
+            action = "unlearned",
+            macrotext = idleMacro(mod, spec.spell),
+            outOfRange = 0,
+        }
+    end
+
+    local selfAura = Buffs.CheckUnitAura("player", spec, refreshSeconds)
+    if selfAura.state == "unknown" then
+        return {
+            key = buffKey,
+            spec = spec,
+            action = "hidden",
+            selfAura = selfAura,
+            macrotext = selfMacro(spec.spell),
+            outOfRange = 0,
+        }
+    end
+
+    if selfAura.state == "missing" or selfAura.state == "expiring" then
+        return {
+            key = buffKey,
+            spec = spec,
+            action = "self",
+            unit = "player",
+            selfAura = selfAura,
+            macrotext = selfMacro(spec.spell),
+            outOfRange = 0,
+        }
+    end
+
+    local candidates = Buffs.CollectCandidates(includePets)
+    local best, bestDist, bestPrio, bestOrder
+    local outOfRange = 0
+
+    for _, cand in ipairs(candidates) do
+        local ok, info = Buffs.IsUnitEligible(cand.unit, spec, {
+            refreshSeconds = refreshSeconds,
+            includePets = includePets,
+            isPet = cand.isPet,
+        })
+        if ok then
+            local dist = info
+            if not best
+                or dist < bestDist
+                or (dist == bestDist and cand.sourcePrio < bestPrio)
+                or (dist == bestDist and cand.sourcePrio == bestPrio and cand.order < bestOrder) then
+                best = cand
+                bestDist = dist
+                bestPrio = cand.sourcePrio
+                bestOrder = cand.order
+            end
+        elseif info == "oor" then
+            outOfRange = outOfRange + 1
+        end
+    end
+
+    if best then
+        local shortName = best.shortName or best.unit
+        local fullName = best.fullName or shortName
+        local macrotext
+        if best.isNameplate then
+            macrotext = nameplateMacro(fullName, mod, spec.spell, A.UnitExists("target"))
+        else
+            macrotext = allyMacro(best.unit, mod, spec.spell)
+        end
+        return {
+            key = buffKey,
+            spec = spec,
+            action = "ally",
+            unit = best.unit,
+            unitName = shortName,
+            fullName = fullName,
+            isNameplate = best.isNameplate,
+            distance = bestDist,
+            selfAura = selfAura,
+            macrotext = macrotext,
+            outOfRange = outOfRange,
+        }
+    end
+
+    local inGroup = A.IsInGroup() or A.IsInRaid()
+    if not inGroup and driveby then
+        return {
+            key = buffKey,
+            spec = spec,
+            action = "driveby",
+            selfAura = selfAura,
+            macrotext = drivebyMacro(mod, spec.spell),
+            outOfRange = outOfRange,
+        }
+    end
+
+    return {
+        key = buffKey,
+        spec = spec,
+        action = "idle",
+        selfAura = selfAura,
+        macrotext = idleMacro(mod, spec.spell),
+        outOfRange = outOfRange,
+    }
 end

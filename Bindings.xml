@@ -1,0 +1,8 @@
+<Bindings>
+    <Binding name="CLICK MoonhoofsBuffBar_MotW:LeftButton" header="MOONHOOFSADDON" category="ADDONS">
+        -- Handled by MoonhoofsBuffBar_MotW SecureActionButtonTemplate
+    </Binding>
+    <Binding name="CLICK MoonhoofsBuffBar_Thorns:LeftButton" header="MOONHOOFSADDON" category="ADDONS">
+        -- Handled by MoonhoofsBuffBar_Thorns SecureActionButtonTemplate
+    </Binding>
+</Bindings>

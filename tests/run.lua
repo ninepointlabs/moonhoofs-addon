@@ -1,532 +1,351 @@
--- Headless tests. Run from the repo root:  lua5.1 tests/run.lua
-package.path = "./tests/?.lua;" .. package.path
-local M = require("wow_mock")
-M.Install()
-local S = M.state
+-- Headless Lua 5.1 test suite for Moonhoof's Addon.
+local realPrint = print
+local mock = dofile("tests/wow_mock.lua")
+mock.Install()
 
 local passed, failed = 0, 0
-local function reset()
-    S.combat, S.secretMode, S.secretOwnAuras, S.secretCooldowns, S.secretCosts, S.secretForm = false, false, false, false, false, false
-    M.RemoveSecrets()
-end
-local function test(name, fn)
-    local ok, err = pcall(fn)
-    if ok then passed = passed + 1 else
+local function assertEq(actual, expected, msg)
+    if actual ~= expected then
         failed = failed + 1
-        io.stderr:write("FAIL " .. name .. ": " .. tostring(err) .. "\n")
-    end
-    reset()
-end
-local function eq(a, b, msg) if a ~= b then error((msg or "") .. " expected " .. tostring(b) .. ", got " .. tostring(a), 2) end end
-local function truthy(v, msg) if not v then error(msg or "expected truthy", 2) end end
-local function textHas(pattern)
-    for _, t in ipairs(M.texts) do if t:find(pattern, 1, true) then return true end end
-    return false
-end
-local function readFile(p) local f = assert(io.open(p)) local s = f:read("*a") f:close() return s end
-
-local ns = M.LoadAddon("MoonhoofsAddon_Forever.toc", ".")
-
--- Spell names -> ids for the mock (the research's ids; extras get fake ones).
-S.spellNames = {}
-local nextId = 900000
-local function idFor(name)
-    local id = ns.Progress.SpellId(name)
-    if not id then nextId = nextId + 1 id = nextId end
-    S.spellNames[id] = name
-    return id
-end
-local function know(...)
-    for _, name in ipairs({ ... }) do
-        S.known[idFor(name)] = true
-        S.knownNames[name] = true
+        realPrint(("FAIL: %s (expected=%s, actual=%s)"):format(msg, tostring(expected), tostring(actual)))
+    else
+        passed = passed + 1
     end
 end
-local function forget() S.known, S.knownNames = {}, {} end
--- Shapeshift: put the forms you know on the stance bar and pick one (0 = caster).
-local function setForms(list, active)
-    S.forms = {}
-    for i, name in ipairs(list) do S.forms[i] = idFor(name) end
-    S.form = 0
-    for i, name in ipairs(list) do if name == active then S.form = i end end
-end
-
-local function shippedFiles()
-    local out = {}
-    for line in readFile("MoonhoofsAddon.toc"):gmatch("[^\n]+") do
-        if not line:match("^##") and line:match("%S") then table.insert(out, (line:gsub("\\", "/"))) end
-    end
-    return out
-end
-
-local function renderAll(label)
-    for _, key in ipairs(ns.PanelOrder) do
-        M.texts = {}
-        ns.UI.Open(key)
-        for _, t in ipairs(M.texts) do
-            if t:find("This panel hit an error", 1, true) then error(label .. "/" .. key .. ": " .. t) end
-        end
+local function assertTrue(v, msg)
+    if not v then
+        failed = failed + 1
+        realPrint("FAIL: " .. msg)
+    else
+        passed = passed + 1
     end
 end
-local SUBS = { settings = { "Features", "Specs", "About the data", "About" }, learn = { "Your specs", "Forms", "Class quests", "Buffs & reagents" } }
-local function renderSubs(label)
-    for key, list in pairs(SUBS) do
-        for _, sub in ipairs(list) do
-            M.texts = {}
-            ns.UI.Open(key, sub)
-            for _, t in ipairs(M.texts) do
-                if t:find("This panel hit an error", 1, true) then error(label .. "/" .. key .. "/" .. sub .. ": " .. t) end
-            end
-        end
-    end
-    ns.UI.Open("home")
-end
-
--- ---------------------------------------------------------------------------
--- Files and data
-
-test("toc files match and list real files", function()
-    local a, b = readFile("MoonhoofsAddon.toc"), readFile("MoonhoofsAddon_Forever.toc")
-    eq(a, b)
-    for _, want in ipairs({ "## Interface: 16001", "## Title: Moonhoof's Addon", "## Version: @project-version@", "## Category: Class",
-        "## AddonCompartmentFunc: MoonhoofsAddon_OnCompartmentClick", "## SavedVariables: MoonhoofsAddonDB",
-        "## SavedVariablesPerCharacter: MoonhoofsAddonCharDB" }) do
-        truthy(a:find(want, 1, true), want)
-    end
-    for _, f in ipairs(shippedFiles()) do truthy(io.open(f), "missing " .. f) end
-    eq(io.open("Bindings.xml"), nil, "no Bindings.xml")
-end)
-
-test("no leftover sibling code; no em dashes or emoji in shipped files", function()
-    for _, f in ipairs(shippedFiles()) do
-        local s = readFile(f)
-        truthy(not s:find("\226\128\148", 1, true), f .. " has an em dash")
-        truthy(not s:find("\240\159", 1, true), f .. " has an emoji")
-        if not f:match("^Data/") then
-            for _, bad in ipairs({ "totem", "Totem", "imbue", "Imbue", "Poison button", "Pick Pocket", "isRogue", "isShaman", "\"/tazu", "\"/frogue",
-                "ForeverRogue", "TazusAddon", "Tazus", "Reincarnation", "Ankh" }) do
-                truthy(not s:find(bad, 1, true), f .. " mentions " .. bad)
-            end
-        end
-    end
-end)
-
-test("generated data present and cited", function()
-    eq(ns.Data.Meta.toc_interface, 16001)
-    eq(ns.Data.Meta.class, "Druid")
-    truthy(#ns.Data.Spells >= 40, "spells")
-    for _, n in ipairs({ "Wrath", "Moonfire", "Healing Touch", "Rejuvenation", "Mark of the Wild", "Thorns", "Rebirth", "Innervate",
-        "Teleport: Moonglade", "Claw", "Rip", "Ferocious Bite", "Maul", "Swipe" }) do
-        truthy(ns.Progress.SpellRecord(n), "spell " .. n)
-    end
-    local forms = {}
-    for _, f in ipairs(ns.Data.Forms) do forms[f.name] = f end
-    for _, n in ipairs({ "Bear Form", "Aquatic Form", "Cat Form", "Travel Form", "Dire Bear Form", "Moonkin Form" }) do truthy(forms[n], "form " .. n) end
-    eq(forms["Bear Form"].level, 10)
-    eq(forms["Cat Form"].level, 20)
-    eq(#ns.Data.Specs, 4, "Balance, Feral cat, Feral bear, Restoration")
-    for _, s in ipairs(ns.Data.Specs) do
-        truthy(ns.Specs[s.name] or ns.Specs[s.name:match("^(%a+)")], "spec name " .. tostring(s.name))
-        truthy(#(s.plays or {}) >= 2 and #(s.buttons or {}) >= 3, "spec text " .. s.name)
-    end
-    truthy(#ns.Data.Quests >= 4, "quests")
-    local seeds = 0
-    for _, r in ipairs(ns.Data.Reagents) do if r["for"] == "Rebirth" then seeds = seeds + 1 end end
-    eq(seeds, 5, "five Rebirth seeds")
-    for _, list in ipairs({ ns.Data.Spells, ns.Data.Forms, ns.Data.Quests, ns.Data.Reagents, ns.Data.Specs, ns.Data.FormTips }) do
-        for _, r in ipairs(list) do truthy(r.source_url and r.checked, "source on " .. tostring(r.name or r.item or r.text)) end
-    end
-    truthy(#ns.Data.Conflicts >= 5 and #ns.Data.Gaps >= 3, "conflicts and gaps listed")
-end)
-
-test("features: defaults, unknown keys refused", function()
-    local d = ns.Features.Defaults()
-    for _, f in ipairs(ns.Features.LIST) do
-        if f.key == "formButtons" then eq(d[f.key], false, "form buttons off by default") else eq(d[f.key], true, f.key .. " on by default") end
-        truthy(f.desc and f.desc ~= "", "description " .. f.key)
-    end
-    truthy(not pcall(ns.Features.On, "nope"), "unknown key errors")
-end)
-
--- ---------------------------------------------------------------------------
--- Login: Moonhoof, level 1 Tauren, no spec yet.
-
-S.level = 1
-know("Wrath", "Healing Touch", "Mark of the Wild")
-M.Fire("ADDON_LOADED", "MoonhoofsAddon")
-M.Fire("PLAYER_LOGIN")
-
-test("login as a level 1 Tauren Druid", function()
-    truthy(ns.db and ns.isDruid, "db and class")
-    eq(ns.DB.ActiveSpec(), nil)
-    truthy(ns.Boot.Registered("PLAYER_REGEN_ENABLED"), "core event")
-    truthy(ns.Boot.Registered("UPDATE_SHAPESHIFT_FORM"), "form event (Form HUD on)")
-    truthy(_G.SlashCmdList.MOONHOOFSADDON, "slash command")
-    M.RunTimers()
-    renderAll("level 1 no spec")
-    renderSubs("level 1 no spec")
-end)
-
-for _, spec in ipairs({ "Balance", "Feral", "Restoration" }) do
-    for _, lvl in ipairs({ 1, 10, 24, 40, 60 }) do
-        test("render every screen: " .. spec .. " level " .. lvl, function()
-            S.level = lvl
-            ns.DB.SetSpec(spec)
-            renderAll(spec .. lvl)
-            renderSubs(spec .. lvl)
-        end)
+local function assertContains(haystack, needle, msg)
+    if type(haystack) ~= "string" or not haystack:find(needle, 1, true) then
+        failed = failed + 1
+        realPrint(("FAIL: %s (missing=%q in %q)"):format(msg, tostring(needle), tostring(haystack)))
+    else
+        passed = passed + 1
     end
 end
-S.level = 24
 
-test("Night Elf (Alliance) sees Alliance quests, not Horde ones", function()
-    S.race, S.faction = "NightElf", "Alliance"
-    local list = ns.Progress.ClassQuests(ns.Progress.PlayerRace(), "Alliance")
-    truthy(#list >= 3, "alliance quests")
-    for _, q in ipairs(list) do truthy(q.faction ~= "Horde", q.name .. " is Horde-only") end
-    renderSubs("night elf")
-    S.race, S.faction = "Tauren", "Horde"
-    local h = ns.Progress.ClassQuests("Tauren", "Horde")
-    for _, q in ipairs(h) do truthy(q.faction ~= "Alliance", q.name .. " is Alliance-only") end
-end)
-
-test("class quest marked done by hand", function()
-    local list = ns.Progress.ClassQuests("Tauren", "Horde")
-    local q = list[1]
-    ns.Progress.SetClassQuestDone(q.key, true)
-    eq(ns.Progress.IsClassQuestDone(q), true)
-    ns.Progress.SetClassQuestDone(q.key, false)
-    truthy(ns.Progress.IsClassQuestDone(q) ~= true, "unmarked")
-end)
-
--- ---------------------------------------------------------------------------
--- Buff button
-
-test("rank that lands: RankFor", function()
-    local lv = { 1, 10, 20, 30, 40, 50, 60 }
-    eq(ns.Buffs.RankFor(lv, 40, nil), nil, "self: highest by name")
-    eq(ns.Buffs.RankFor(lv, 40, 40), nil, "same level: highest")
-    eq(ns.Buffs.RankFor(lv, 40, 12), 3, "level 12 target gets rank 3 (20)")
-    eq(ns.Buffs.RankFor(lv, 40, 1), 2, "level 1 target gets rank 2 (10)")
-    eq(ns.Buffs.CastName("Mark of the Wild", 3), "Mark of the Wild(Rank 3)")
-end)
-
-test("buff button: you first, then group, then target; ranks; Thorns", function()
-    forget()
-    S.level = 40
-    know("Mark of the Wild", "Thorns")
-    S.auras = {}
-    S.units = { party1 = { guid = "P1", name = "Ruk", player = true, friend = true, level = 12, buffs = {} } }
-    ns.RefreshBars()
-    local q = ns.Buffs.Queue()
-    eq(q[1].unit, "player")
-    eq(q[1].key, "motw")
-    eq(q[2].key, "thorns", "Thorns on me next")
-    eq(q[3].unit, "party1")
-    eq(q[3].cast, "Mark of the Wild(Rank 3)", "rank for a level 12")
-    eq(ns.Buffs.MacroText(q[1]), "/cast [@player] Mark of the Wild")
-    eq(ns.Buffs.MacroText(q[3]), "/cast [@party1,help,nodead] Mark of the Wild(Rank 3)")
-    local btn = _G.MoonhoofsBuffButton
-    truthy(btn, "button built")
-    eq(btn:GetAttribute("type"), "macro")
-    eq(btn:GetAttribute("macrotext"), "/cast [@player] Mark of the Wild")
-    -- buffed: next is Thorns; Gift of the Wild counts as Mark
-    S.auras["Gift of the Wild"] = { expirationTime = 1000 + 3000 }
-    ns.BuffButton.Update()
-    eq(ns.BuffButton.Current().key, "thorns")
-    S.auras["Thorns"] = { expirationTime = 1000 + 30 }
-    ns.BuffButton.Update()
-    eq(ns.BuffButton.Current().key, "thorns", "running out (under 2 min) counts")
-    S.auras["Thorns"] = { expirationTime = 1000 + 600 }
-    ns.BuffButton.Update()
-    eq(ns.BuffButton.Current().unit, "party1")
-    S.units.party1.buffs["Mark of the Wild"] = true
-    ns.BuffButton.Update()
-    eq(ns.BuffButton.Current(), nil, "all buffed")
-    eq(btn:GetAttribute("macrotext"), nil, "button disarmed")
-    S.units = {}
-    S.auras = {}
-end)
-
-test("buff button: frozen in combat, nothing read when auras are hidden", function()
-    S.auras = {}
-    ns.BuffButton.Update()
-    local before = _G.MoonhoofsBuffButton:GetAttribute("macrotext")
-    truthy(before, "armed")
-    S.combat = true
-    S.auras["Mark of the Wild"] = true
-    ns.BuffButton.Update()
-    eq(_G.MoonhoofsBuffButton:GetAttribute("macrotext"), before, "unchanged in combat")
-    S.combat = false
-    M.InstallSecrets()
-    S.secretMode, S.secretOwnAuras = true, true
-    S.auras = {}
-    local q = ns.Buffs.Queue()
-    eq(#q, 0, "hidden auras: never guess")
-end)
-
--- ---------------------------------------------------------------------------
--- Form HUD
-
-test("Form HUD: mana, energy, combo points, shifts left in Cat Form", function()
-    forget()
-    S.level = 24
-    know("Bear Form", "Cat Form", "Claw", "Rip", "Mark of the Wild")
-    S.costs = { ["Bear Form"] = 220, ["Cat Form"] = 220 }
-    S.mana, S.manaMax, S.energy = 500, 1000, 60
-    setForms({ "Bear Form", "Cat Form" }, "Cat Form")
-    rawset(_G, "GetComboPoints", function() return 5 end)
-    eq(ns.Druid.Form(), "cat")
-    eq(ns.Druid.ComboPoints(), 5)
-    ns.FormHud.Refresh()
-    M.texts = {}
-    ns.FormHud.Update()
-    local hud = ns.FormHud.Frame()
-    truthy(hud:IsShown(), "shown in Cat Form")
-    truthy(textHas("Mana 500 / 1000"), "mana text")
-    truthy(textHas("Energy 60 / 100"), "energy text")
-    truthy(textHas("Shifts left: Bear 2 · Cat 2"), "shifts left")
-    truthy(textHas("5 combo points"), "finisher hint")
-    -- caster form hides it (only while shifted)
-    setForms({ "Bear Form", "Cat Form" }, nil)
-    ns.FormHud.Update()
-    truthy(not hud:IsShown(), "hidden in caster form")
-    rawset(_G, "GetComboPoints", nil)
-end)
-
-test("Form HUD: can't afford to shift back", function()
-    S.mana = 150
-    setForms({ "Bear Form", "Cat Form" }, "Bear Form")
-    M.texts = {}
-    ns.FormHud.Update()
-    truthy(textHas("Not enough mana to shift back into Bear Form (220 needed, you have 150)"), "warning")
-    S.mana = 500
-end)
-
-test("Form HUD: hidden values say hidden, never guess", function()
-    M.InstallSecrets()
-    S.secretMode, S.secretOwnAuras = true, true
-    setForms({ "Bear Form", "Cat Form" }, "Cat Form")
-    M.texts = {}
-    ns.FormHud.Update()
-    truthy(textHas("Mana |cffa3a3b8hidden|r") or textHas("hidden"), "mana hidden")
-    truthy(textHas("Shifts left: "), "shifts line")
-    truthy(not textHas("Not enough mana"), "no warning from hidden numbers")
-end)
-
--- ---------------------------------------------------------------------------
--- Consumables
-
-local function link(id, name) return ("|cffffffff|Hitem:%d::::::::|h[%s]|h|r"):format(id, name) end
-test("consumables: classify, best for level, Feral stone vs caster oil", function()
-    local C = ns.Consumables
-    eq(C.Classify({ id = 858, name = "Lesser Healing Potion" }), "health")
-    eq(C.Classify({ id = 6948, name = "Hearthstone" }), nil)
-    eq(C.Classify({ id = 1, name = "Odd Bread", classID = 0, lines = { "Odd Bread", "Use: Restores 243 health over 21 sec." } }), "food")
-    eq(C.Classify({ id = 2, name = "Raw Meat", classID = 0 }), nil)
-    local list = { { bag = 0, slot = 1, tier = 2, minLevel = 3, count = 5 }, { bag = 0, slot = 2, tier = 4, minLevel = 25, count = 5 } }
-    eq(C.BestOf(list, 10).slot, 1, "level 10 can't use the level 25 one")
-    eq(C.BestOf(list, 30).slot, 2)
-    local items = { { bag = 0, slot = 1, weapon = { kind = "spell", tier = 1 } }, { bag = 0, slot = 2, weapon = { kind = "blunt", tier = 1 } } }
-    eq(C.BestWeaponItem(items, { subclass = 10 }, { spec = "Feral" }).slot, 2, "Feral on a staff: weightstone")
-    eq(C.BestWeaponItem(items, { subclass = 10 }, { spec = "Restoration" }).slot, 1, "Resto: spell oil")
-    eq(C.BestWeaponItem({ items[1] }, { subclass = 10 }, { spec = "Feral" }), nil, "no oil for Feral")
-    eq(C.BestWeaponItem(items, nil, { spec = "Feral" }), nil, "no weapon")
-end)
-
-test("consumables bar from mocked bags, with the Rebirth seed count", function()
-    forget()
-    S.level = 30
-    know("Rebirth")
-    S.itemInfo[858] = { name = "Lesser Healing Potion", minLevel = 3 }
-    S.itemInfo[159] = { name = "Refreshing Spring Water", minLevel = 1 }
-    S.bagSlots = { [0] = { link(858, "Lesser Healing Potion"), link(159, "Refreshing Spring Water") } }
-    S.bagStacks = { [link(858, "Lesser Healing Potion")] = 3, [link(159, "Refreshing Spring Water")] = 10 }
-    S.bags = { [17035] = 4 } -- Stranglethorn Seed (rank 2 at 30)
-    ns.Consumables.Scan()
-    ns.ConsumablesBar.Refresh()
-    eq(ns.ConsumablesBar.Pick("health").itemID, 858)
-    eq(_G.MoonhoofsConsumablesBar_health:GetAttribute("macrotext"), "/use 0 1")
-    eq(_G.MoonhoofsConsumablesBar_rest:GetAttribute("macrotext2"), "/use 0 2", "right-click drinks")
-    local seed = ns.ConsumablesBar.Seed()
-    eq(seed and seed.id, 17035, "rank 2 seed at 30")
-    truthy(ns.ConsumablesBar.ShowSeed(), "seed cell shown")
-    -- combat: picks freeze
-    S.combat = true
-    S.bagSlots = { [0] = {} }
-    ns.ConsumablesBar.Refresh()
-    eq(_G.MoonhoofsConsumablesBar_health:GetAttribute("macrotext"), "/use 0 1", "unchanged in combat")
-    S.combat = false
-end)
-
--- ---------------------------------------------------------------------------
--- Reminders, trainer, cooldowns
-
-test("reminders: Mark missing, low seeds, quiet in combat, never from hidden auras", function()
-    forget()
-    S.level = 30
-    know("Mark of the Wild", "Rebirth")
-    S.auras = {}
-    S.bags = { [17035] = 1 }
-    local miss = ns.Reminders.Missing()
-    local ids = {}
-    for _, r in ipairs(miss) do ids[r.id] = true end
-    truthy(ids.motw, "Mark of the Wild")
-    truthy(ids.seed, "low seed")
-    S.combat = true
-    eq(#ns.Reminders.Missing(), 0, "quiet in combat")
-    S.combat = false
-    M.InstallSecrets()
-    S.secretMode, S.secretOwnAuras = true, true
-    for _, r in ipairs(ns.Reminders.Missing()) do truthy(r.id ~= "motw", "no reminder from a hidden aura") end
-end)
-
-test("trainer note at level up: trainer spells only", function()
-    local at10 = ns.Training.Names(ns.Training.At(10))
-    truthy(at10:find("Mark of the Wild", 1, true), "Mark of the Wild rank 2 at 10: " .. at10)
-    truthy(not at10:find("Bear Form", 1, true), "Bear Form comes from a quest")
-    truthy(not at10:find("Teleport: Moonglade", 1, true), "Teleport comes from a quest")
-    local at20 = ns.Training.Names(ns.Training.At(20))
-    truthy(at20:find("Rebirth", 1, true), "Rebirth at 20: " .. at20)
-    truthy(not at20:find("Cat Form", 1, true), "Cat Form comes from a quest")
-    M.texts = {}
-    S.level = 20
-    M.Fire("PLAYER_LEVEL_UP", 20)
-    truthy(textHas("New at your trainer"), "toast")
-end)
-
-test("cooldown cells: known spells, ready, time left, hidden", function()
-    forget()
-    S.level = 40
-    know("Innervate", "Barkskin")
-    S.cooldowns = { Innervate = 0, Barkskin = 30 }
-    ns.CooldownCells.Refresh()
-    local shown = ns.CooldownCells.Shown()
-    eq(#shown, 2)
-    eq(ns.CooldownCells.Text(0), "ready")
-    eq(ns.CooldownCells.Text(150), "3m")
-    eq(ns.CooldownCells.Text(12.2), "13s")
-    eq(ns.CooldownCells.Text(nil), nil)
-    truthy(ns.CooldownCells.Ticking(), "ticker while cells shown")
-end)
-
--- ---------------------------------------------------------------------------
--- Switches: off means off
-
--- Per feature: what "on" leaves behind, checked after switching it off.
-local CHECKS = {
-    formHud = function() return not ns.FormHud.Ticking() and not (ns.FormHud.Frame() and ns.FormHud.Frame():IsShown()) end,
-    buffButton = function() local b = _G.MoonhoofsBuffButton return not b or b:GetAttribute("macrotext") == nil end,
-    formButtons = function() for _, b in pairs(ns.FormButtons.Buttons()) do if b:GetAttribute("macrotext") then return false end end return true end,
-    cooldowns = function() return not ns.CooldownCells.Ticking() and #ns.CooldownCells.Shown() == 0 end,
-    consumables = function() local f = ns.ConsumablesBar.Frame() return (not f or not f:IsShown()) and not ns.Consumables.Enabled() end,
-    reminders = function() return #ns.Reminders.Missing() == 0 end,
-    trainer = function() M.texts = {} M.Fire("PLAYER_LEVEL_UP", 20) return not textHas("New at your trainer") end,
-    specsGuide = function() return true end, formsGuide = function() return true end, questsGuide = function() return true end,
-    minimap = function() local b = _G.MoonhoofsAddonMinimapButton return not b or not b:IsShown() end,
+local ns = {}
+local files = {
+    "Core/Init.lua",
+    "Core/DB.lua",
+    "Modules/Auras.lua",
+    "Modules/Buffs.lua",
+    "UI/Widgets.lua",
+    "UI/BuffBar.lua",
+    "Core/Boot.lua",
 }
+for _, f in ipairs(files) do
+    local chunk, err = loadfile(f)
+    if not chunk then error("Syntax error in " .. f .. ": " .. tostring(err)) end
+    chunk("MoonhoofsAddon", ns)
+end
 
-test("every feature has an off check", function()
-    for _, f in ipairs(ns.Features.LIST) do truthy(CHECKS[f.key], "check for " .. f.key) end
-end)
+-- 1. Forever guard & Bindings.xml globals
+assertEq(ns.TITLE, "Moonhoof's Addon", "title is Moonhoof's Addon")
+assertEq(ns.disabled, false, "enabled on Forever project 18")
+assertEq(BINDING_HEADER_MOONHOOFSADDON, "Moonhoof's Addon", "binding header matches display title")
+assertEq(_G["BINDING_NAME_CLICK MoonhoofsBuffBar_MotW:LeftButton"], "Smart Mark of the Wild", "MotW binding name")
+assertEq(_G["BINDING_NAME_CLICK MoonhoofsBuffBar_Thorns:LeftButton"], "Smart Thorns", "Thorns binding name")
 
-test("each switch turns its feature fully off (no /reload)", function()
-    forget()
-    S.level = 40
-    know("Mark of the Wild", "Thorns", "Bear Form", "Cat Form", "Innervate", "Rebirth")
-    S.auras = {}
-    S.bags = { [17036] = 0 }
-    setForms({ "Bear Form", "Cat Form" }, "Cat Form")
-    for _, f in ipairs(ns.Features.LIST) do
-        ns.Features.SetAll(true)
-        ns.RefreshBars()
-        ns.FormHud.Refresh()
-        eq(ns.Features.Set(f.key, false), "applied")
-        truthy(CHECKS[f.key](), f.key .. " still active after switching off")
-    end
-    ns.Features.SetAll(true)
-    -- guides: the Learn screen keeps only the guides that are on
-    ns.Features.Set("specsGuide", false)
-    ns.Features.Set("formsGuide", false)
-    truthy(ns.UI.PanelEnabled("learn"), "learn still there for quests")
-    ns.Features.Set("questsGuide", false)
-    truthy(not ns.UI.PanelEnabled("learn"), "learn screen gone with all guides off")
-    ns.Features.SetAll(true)
-    ns.Features.Set("formButtons", false)
-end)
+-- Non-Forever client guard check in fresh ns
+local prevProj = _G.WOW_PROJECT_ID
+_G.WOW_PROJECT_ID = 1
+local nsRetail = {}
+assert(loadfile("Core/Init.lua"))("MoonhoofsAddon", nsRetail)
+assertEq(nsRetail.disabled, true, "disabled on non-Forever client")
+_G.WOW_PROJECT_ID = prevProj
 
-test("everything off: only core events, no tickers, no frames shown", function()
-    ns.Features.SetAll(false)
-    ns.RefreshBars()
-    for event, keys in pairs(ns.Boot.EVENTS) do
-        local core = false
-        for _, k in ipairs(keys) do if k == "core" then core = true end end
-        eq(ns.Boot.Registered(event), core, event)
-    end
-    for _, key in ipairs({ "formHud", "buffButton", "formButtons", "cooldowns", "consumables", "reminders", "minimap" }) do
-        truthy(CHECKS[key](), key)
-    end
-    local holder = _G.MoonhoofsAddonBar
-    truthy(not holder or not holder:IsShown(), "Druid bar hidden")
-    renderAll("all off")
-    ns.Features.SetAll(true)
-    ns.Features.Set("formButtons", false)
-end)
+-- 2. Druid class check
+mock.state.class = "DRUID"
+assertEq(ns.IsDruid(), true, "IsDruid true for DRUID")
+mock.state.class = "MAGE"
+assertEq(ns.IsDruid(), false, "IsDruid false for MAGE")
+mock.state.class = "DRUID"
 
-test("a button switch flipped in combat waits for combat to end", function()
-    S.combat = true
-    eq(ns.Features.Set("buffButton", false), "after combat")
-    eq(ns.Features.On("buffButton"), true, "still on in combat")
-    eq(ns.Features.Shown("buffButton"), false, "Settings shows the pending value")
-    S.combat = false
-    M.Fire("PLAYER_REGEN_ENABLED")
-    eq(ns.Features.On("buffButton"), false, "applied after combat")
-    ns.Features.Set("buffButton", true)
-end)
+-- 3. DB defaults
+local acct, ch = ns.DB.Init({}, {})
+assertEq(acct.schema, 1, "account schema 1")
+assertEq(ch.buffBar.enabled, true, "buffBar enabled default")
+assertEq(ch.buffBar.driveby, true, "driveby enabled default")
+assertEq(ch.buffBar.includePets, false, "includePets disabled default")
+assertEq(ch.buffBar.refreshSeconds, 0, "refreshSeconds 0 default")
+assertEq(ch.motw.mod, "shift", "motw mod default shift")
+assertEq(ch.thorns.mod, "shift", "thorns mod default shift")
 
-test("form buttons when turned on: one /cast per known form", function()
-    ns.Features.Set("formButtons", true)
-    ns.FormButtons.Refresh()
-    local seen = {}
-    for _, b in pairs(ns.FormButtons.Buttons()) do if b:GetAttribute("macrotext") then seen[b:GetAttribute("macrotext")] = true end end
-    truthy(seen["/cast Bear Form"] and seen["/cast Cat Form"], "bear and cat")
-    ns.Features.Set("formButtons", false)
-end)
+-- Helper to reset player buffs
+local function setBuff(unit, spell, expTime)
+    mock.state.units[unit].auras = mock.state.units[unit].auras or {}
+    mock.state.units[unit].auras[spell] = { name = spell, expirationTime = expTime }
+end
 
-test("slash commands", function()
-    local slash = _G.SlashCmdList.MOONHOOFSADDON
-    slash("")
-    slash("spec resto")
-    eq(ns.DB.ActiveSpec(), "Restoration")
-    slash("forms")
-    slash("settings")
-    slash("hud")
-    eq(ns.Features.On("formHud"), false)
-    slash("hud")
-    eq(ns.Features.On("formHud"), true)
-    slash("consumables debug")
-    slash("bar reset")
-    slash("help")
-end)
+-- 4. Self-expired MotW & Thorns priority (even when allies need buff)
+mock.ResetState()
+mock.state.inGroup = true
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "Buddy", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 16, spellRange = true, auras = {},
+}
+local pMotW = ns.Buffs.Plan("motw")
+local pThorns = ns.Buffs.Plan("thorns")
+assertEq(pMotW.action, "self", "MotW prioritizes self when missing")
+assertEq(pMotW.macrotext, "/cast [@player] Mark of the Wild", "MotW self macro")
+assertEq(pThorns.action, "self", "Thorns prioritizes self when missing")
+assertEq(pThorns.macrotext, "/cast [@player] Thorns", "Thorns self macro")
 
--- A fresh character with every feature saved as off loads cleanly.
-test("loads with everything off from saved variables", function()
-    local M2 = M
-    local feats = {}
-    for _, f in ipairs(ns.Features.LIST) do feats[f.key] = false end
-    local ns2 = M2.LoadAddon("MoonhoofsAddon_Forever.toc", ".")
-    _G.MoonhoofsAddonCharDB = { features = feats }
-    _G.MoonhoofsAddonDB = nil
-    -- only the new copy's frame handles login
-    local list = M.events.PLAYER_LOGIN
-    M.events.PLAYER_LOGIN = { list[#list] }
-    M.Fire("PLAYER_LOGIN")
-    M.events.PLAYER_LOGIN = list
-    truthy(ns2.db, "db")
-    for _, f in ipairs(ns2.Features.LIST) do eq(ns2.Features.On(f.key), false, f.key) end
-    truthy(not ns2.FormHud.Frame(), "HUD never built")
-    truthy(not ns2.ConsumablesBar.Frame(), "consumables bar never built")
-end)
+-- 5. Gift of the Wild satisfies Mark of the Wild
+setBuff("player", "Gift of the Wild", mock.state.now + 3000)
+setBuff("party1", "Gift of the Wild", mock.state.now + 3000)
+local pGotW = ns.Buffs.Plan("motw")
+assertEq(pGotW.action, "idle", "Gift of the Wild satisfies MotW on self and party1")
+assertEq(pGotW.selfAura.name, "Gift of the Wild", "records Gift of the Wild aura name")
 
-print(("%d passed, %d failed"):format(passed, failed))
-os.exit(failed == 0 and 0 or 1)
+-- 6. Closest party/raid selection via UnitDistanceSquared
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+setBuff("player", "Thorns", mock.state.now + 600)
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "Far", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 400, spellRange = true, auras = {},
+}
+mock.state.units.party2 = {
+    exists = true, guid = "Player-3", name = "Near", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 25, spellRange = true, auras = {},
+}
+mock.state.units.party3 = {
+    exists = true, guid = "Player-4", name = "Mid", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 100, spellRange = true, auras = {},
+}
+local pNear = ns.Buffs.Plan("motw")
+assertEq(pNear.action, "ally", "MotW targets closest ally")
+assertEq(pNear.unit, "party2", "picked party2 (distSq=25)")
+assertEq(pNear.unitName, "Near", "unitName Near")
+assertEq(pNear.macrotext, "/cast [mod:shift,@player][@party2,help,nodead][@player] Mark of the Wild", "non-nameplate ally macro")
+
+local pNearThorns = ns.Buffs.Plan("thorns")
+assertEq(pNearThorns.unit, "party2", "Thorns also picks closest ally")
+assertContains(pNearThorns.macrotext, "[@party2,help,nodead]", "Thorns ally macro")
+
+-- 7. Dungeon fallback via CheckInteractDistance when UnitDistanceSquared unavailable
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "FollowRange", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = nil, interact = { [4] = true }, spellRange = true, auras = {},
+}
+mock.state.units.party2 = {
+    exists = true, guid = "Player-3", name = "DuelRange", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = nil, interact = { [3] = true, [2] = true, [4] = true }, spellRange = true, auras = {},
+}
+local pDungeon = ns.Buffs.Plan("motw")
+assertEq(pDungeon.unit, "party2", "CheckInteractDistance fallback prefers closer bucket (party2)")
+assertEq(pDungeon.distance, 100, "duel range bucket score 100")
+
+-- 8. Skip dead, offline, hostile, OOR, already-buffed, non-player NPC + outOfRange count
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "Dead", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = true, visible = true,
+    distSq = 1, spellRange = true, auras = {},
+}
+mock.state.units.party2 = {
+    exists = true, guid = "Player-3", name = "Offline", isPlayer = true,
+    isFriend = true, canAssist = true, connected = false, dead = false, visible = true,
+    distSq = 2, spellRange = true, auras = {},
+}
+mock.state.units.party3 = {
+    exists = true, guid = "Player-4", name = "OOR", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 3, spellRange = false, auras = {},
+}
+mock.state.units.party4 = {
+    exists = true, guid = "Player-5", name = "Buffed", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 4, spellRange = true, auras = { ["Mark of the Wild"] = { expirationTime = mock.state.now + 900 } },
+}
+mock.state.units.target = {
+    exists = true, guid = "Creature-1", name = "Guard", isPlayer = false,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 1, spellRange = true, auras = {},
+}
+mock.state.units.focus = {
+    exists = true, guid = "Player-6", name = "Hostile", isPlayer = true,
+    isFriend = false, canAssist = false, connected = true, dead = false, visible = true,
+    distSq = 1, spellRange = true, auras = {},
+}
+local pSkip = ns.Buffs.Plan("motw")
+assertEq(pSkip.action, "idle", "no eligible ally -> idle in group")
+assertEq(pSkip.outOfRange, 1, "counts 1 out-of-range unbuffed ally")
+
+-- 9. GUID dedup preferring party1 over nameplate1
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "SameGuy", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 36, spellRange = true, auras = {},
+}
+mock.state.units.nameplate1 = {
+    exists = true, guid = "Player-2", name = "SameGuy", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 36, spellRange = true, auras = {},
+}
+mock.state.nameplates = { { namePlateUnitToken = "nameplate1" } }
+local pDedup = ns.Buffs.Plan("motw")
+assertEq(pDedup.unit, "party1", "GUID dedup keeps party1 over nameplate1")
+assertEq(pDedup.isNameplate, false, "not treated as nameplate")
+
+-- 10. Nameplate /targetexact macro with [combat] guard & /targetlasttarget vs /cleartarget
+mock.ResetState()
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+mock.state.units.nameplate1 = {
+    exists = true, guid = "Player-99", name = "Stranger", realm = "Azuresong", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 16, spellRange = true, auras = {},
+}
+mock.state.nameplates = { { namePlateUnitToken = "nameplate1" } }
+local pNPNoTarget = ns.Buffs.Plan("motw")
+assertEq(pNPNoTarget.action, "ally", "solo nameplate picks ally")
+assertEq(pNPNoTarget.isNameplate, true, "marked as nameplate")
+assertEq(pNPNoTarget.fullName, "Stranger-Azuresong", "cross-realm full name")
+assertContains(pNPNoTarget.macrotext, "[combat,@player] Mark of the Wild", "nameplate macro guards combat")
+assertContains(pNPNoTarget.macrotext, "/stopmacro [mod:shift][combat]", "nameplate stopmacro in combat")
+assertContains(pNPNoTarget.macrotext, "/targetexact Stranger-Azuresong", "nameplate targets exact full name")
+assertContains(pNPNoTarget.macrotext, "/cleartarget", "clears target when no prior target")
+
+mock.state.units.target = {
+    exists = true, guid = "Creature-99", name = "Boar", isPlayer = false,
+    isFriend = false, canAssist = false, connected = true, dead = false, visible = true,
+}
+local pNPWithTarget = ns.Buffs.Plan("motw")
+assertContains(pNPWithTarget.macrotext, "/targetlasttarget", "restores prior target when target existed")
+
+-- 11. Solo driveby fallback vs group idle
+mock.ResetState()
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+local pSoloDriveby = ns.Buffs.Plan("motw")
+assertEq(pSoloDriveby.action, "driveby", "solo with driveby enabled uses driveby")
+assertContains(pSoloDriveby.macrotext, "/targetfriendplayer", "driveby macro uses /targetfriendplayer")
+
+local pSoloNoDriveby = ns.Buffs.Plan("motw", { driveby = false })
+assertEq(pSoloNoDriveby.action, "idle", "solo with driveby disabled stays idle")
+
+mock.state.inGroup = true
+local pGroupIdle = ns.Buffs.Plan("motw", { driveby = true })
+assertEq(pGroupIdle.action, "idle", "group never uses /targetfriendplayer driveby")
+
+-- 12. refreshSeconds threshold
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 60)
+assertEq(ns.Buffs.Plan("motw", { refreshSeconds = 0 }).action, "idle", "60s left is active when refreshSeconds=0")
+assertEq(ns.Buffs.Plan("motw", { refreshSeconds = 120 }).action, "self", "60s left triggers self when refreshSeconds=120")
+
+-- 13. includePets toggle
+mock.ResetState()
+mock.state.inGroup = true
+setBuff("player", "Thorns", mock.state.now + 600)
+mock.state.units.partypet1 = {
+    exists = true, guid = "Pet-1", name = "Voidwalker", isPlayer = false,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 9, spellRange = true, auras = {},
+}
+assertEq(ns.Buffs.Plan("thorns", { includePets = false }).action, "idle", "pets skipped when includePets=false")
+local pPet = ns.Buffs.Plan("thorns", { includePets = true })
+assertEq(pPet.action, "ally", "pets eligible when includePets=true")
+assertEq(pPet.unit, "partypet1", "targets partypet1")
+
+-- 14. Legacy IsSpellInRange numeric return (1/0)
+mock.ResetState()
+mock.state.spellRangeApi = "legacy"
+mock.state.inGroup = true
+setBuff("player", "Mark of the Wild", mock.state.now + 1800)
+mock.state.units.party1 = {
+    exists = true, guid = "Player-2", name = "LegacyIn", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 16, spellRange = 1, auras = {},
+}
+mock.state.units.party2 = {
+    exists = true, guid = "Player-3", name = "LegacyOut", isPlayer = true,
+    isFriend = true, canAssist = true, connected = true, dead = false, visible = true,
+    distSq = 4, spellRange = 0, auras = {},
+}
+assertEq(ns.Buffs.Plan("motw").unit, "party1", "legacy IsSpellInRange handles 1/0")
+
+-- 15. Combat lockdown safety & secret aura degradation
+mock.ResetState()
+ns.DB.Init({}, {})
+ns.BuffBar.Refresh()
+local bMotW = ns.BuffBar.Button("motw")
+local bThorns = ns.BuffBar.Button("thorns")
+assertTrue(bMotW ~= nil and bThorns ~= nil, "both buttons built")
+local prevMacro = bMotW:GetAttribute("macrotext")
+
+mock.state.units.player.auras["Mark of the Wild"] = mock.state.secretSentinel
+local pSecret = ns.Buffs.Plan("motw")
+assertEq(pSecret.action, "hidden", "secret aura degrades to hidden")
+assertEq(pSecret.macrotext, "/cast [@player] Mark of the Wild", "hidden defaults to self cast macro")
+
+mock.state.inCombat = true
+assertEq(ns.BuffBar.Refresh(), false, "Refresh deferred in combat")
+assertEq(ns.BuffBar.SetKey("motw", "F"), false, "SetKey refused in combat")
+-- PreClick must not throw or call SetAttribute in combat
+bMotW:GetScript("PreClick")(bMotW)
+assertEq(bMotW:GetAttribute("macrotext"), prevMacro, "macrotext unchanged during combat lockdown")
+mock.state.inCombat = false
+ns.Fire("WOW_PLAYER_REGEN_ENABLED")
+
+-- Unlearned Thorns check (e.g. level 1 Druid)
+mock.ResetState()
+mock.state.known = { ["Mark of the Wild"] = true, ["Thorns"] = false }
+assertEq(ns.Buffs.Plan("thorns").action, "unlearned", "Thorns marked unlearned when MotW known and Thorns unknown")
+
+-- 16. Keybind Super/Meta refusal & slash commands
+mock.ResetState()
+ns.DB.Init({}, {})
+ns.BuffBar.Refresh()
+assertEq(ns.BuffBar.IsForbiddenKey("SUPER-F"), true, "SUPER-F forbidden")
+assertEq(ns.BuffBar.IsForbiddenKey("LMETA-1"), true, "LMETA-1 forbidden")
+assertEq(ns.BuffBar.SetKey("motw", "SUPER-G"), false, "SetKey refuses SUPER-G")
+assertEq(ns.BuffBar.SetKey("motw", "f"), true, "SetKey accepts f")
+assertEq(ns.db.char.motw.key, "F", "key normalized uppercase")
+assertEq(mock.state.overrides["F"], "MoonhoofsBuffBar_MotW", "override binding registered")
+
+local slash = SlashCmdList.MOONHOOFSADDON
+slash("lock")
+assertEq(ns.db.char.buffBar.locked, true, "slash lock")
+slash("unlock")
+assertEq(ns.db.char.buffBar.locked, false, "slash unlock")
+slash("driveby")
+assertEq(ns.db.char.buffBar.driveby, false, "slash driveby toggles off")
+slash("pets")
+assertEq(ns.db.char.buffBar.includePets, true, "slash pets toggles on")
+slash("refresh 180")
+assertEq(ns.db.char.buffBar.refreshSeconds, 180, "slash refresh sets 180")
+slash("thorns ctrl")
+assertEq(ns.db.char.thorns.mod, "ctrl", "slash thorns ctrl sets mod")
+slash("thorns key g")
+assertEq(ns.db.char.thorns.key, "G", "slash thorns key g")
+assertEq(mock.state.overrides["G"], "MoonhoofsBuffBar_Thorns", "thorns override binding registered")
+slash("hide")
+assertEq(ns.BuffBar.Frame():IsShown(), false, "slash hide hides bar")
+slash("show")
+assertEq(ns.BuffBar.Frame():IsShown(), true, "slash show shows bar")
+
+realPrint(("Moonhoof's Addon tests: %d passed, %d failed"):format(passed, failed))
+if failed > 0 then os.exit(1) end

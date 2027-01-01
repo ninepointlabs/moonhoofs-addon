@@ -1,6 +1,4 @@
-# Archived third-party pages (HTML/MD) used during research. Kept locally,
-# not committed: large, and the copyright belongs to the sites.
-research/raw/
+.DS_Store
+*.swp
+*~
 __pycache__/
-*.pyc
-.release/

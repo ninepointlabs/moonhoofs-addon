@@ -1,9 +1,8 @@
 package-as: MoonhoofsAddon
-
+enable-nolib-creation: no
 ignore:
-  - README.md
-  - STATUS.md
-  - research
-  - docs
-  - tools
+  - .git
+  - .github
   - tests
+  - tools
+  - README.md

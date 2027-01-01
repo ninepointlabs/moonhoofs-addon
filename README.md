@@ -1,96 +1,62 @@
 # Moonhoof's Addon
 
-What a young Druid uses while playing **World of Warcraft: Forever**: your mana while you're in Bear or Cat Form, energy,
-combo points and rage, how many shifts you have left, a buff button for Mark of the Wild and Thorns, your long
-cooldowns, a consumables bar that also counts Rebirth seeds, reminders, a trainer note, and Learn the Druid (specs,
-forms, class quests, buffs and reagents). **Every feature has its own on/off switch** (Settings > Features). It works
-for every Druid race (Tauren, Night Elf and both Skyborne) and both factions. The test character is **Moonhoof**, a
-Tauren Druid of Mulgore.
+A lean Druid buff bar for **World of Warcraft: Forever** (`Interface: 16001`, `WOW_PROJECT_CAMELOT = 18`).
 
-It's a sibling of [Andric's Addon](https://andricsaddon.myazerothlife.com) (Priest),
-[Parzelle's Addon](https://parzelles-addon.myazerothlife.com) (Mage),
-[Tristan's Addon](https://tristans-addon.myazerothlife.com) (Paladin),
-[Tazu's Addon](https://tazus-addon.myazerothlife.com) (Shaman),
-[Forever Rogue](https://github.com/ninepointlabs/forever-rogue) and
-[Gunnar's Addon](https://github.com/ninepointlabs/gunnars-addon) (Hunter), from the makers of
-[My Azeroth Life](https://myazerothlife.com).
+Two draggable buttons side by side — **Mark of the Wild** and **Thorns**:
 
-> **Status:** v0.1.0, not released yet. See `STATUS.md` for decisions, open questions and the in-game checklist.
+- If the buff is **expired or missing on you** (or has `<= refreshSeconds` left), clicking casts it on **you** (`@player`) without changing your target.
+- If the buff is **active on you**, clicking casts it on the **closest eligible friendly player** in range across `raid1..40` / `party1..4`, `mouseover`, `target`, `focus`, and visible friendly `nameplate1..40` (and friendly pets if enabled with `/moonhoof pets`).
+  - `Mark of the Wild` counts both **Mark of the Wild** and **Gift of the Wild** as active.
+  - Dead, offline, hostile, unassistable, out-of-range, and already-buffed units are skipped.
+  - Units seen through multiple tokens are deduplicated by GUID (preferring direct group/frame tokens over nameplates).
+- **Solo drive-by fallback:** When solo and no eligible ally is visible via mouseover, target, or friendly nameplates, clicking runs `/targetfriendplayer` and casts on them (out of combat). In a group where everyone in range is already buffed, the button stays idle instead of changing your target.
+- **Force self-refresh:** `Shift+Click` (configurable modifier) always casts on you.
 
-- WoW Forever only (`WOW_PROJECT_ID 18`), Interface `16001`. No Ace3; Blizzard API only. MIT.
+> **Tip:** Turn on **Friendly Player Nameplates** (`Shift+V` by default) in the open world so Moonhoof's Addon can pick the exact closest passerby and display their name on the button.
+
+## Combat & WoW Forever notes
+
+- WoW Forever uses Midnight-era addon restrictions: no combat log for addons, secret values may hide aura/range data in combat, and secure button attributes cannot change during `InCombatLockdown()`.
+- All API reads are `pcall`-wrapped and `issecretvalue`-guarded. During combat, buttons fall back cleanly to their last safe macro (or `@player` for nameplate targets).
+
+## Slash commands
+
+`/moonhoof` (aliases: `/moonhoofs`, `/druid`)
+
+- `/moonhoof` or `/moonhoof status` — print current Mark & Thorns plans
+- `/moonhoof show` | `hide` | `toggle` — show/hide the bar
+- `/moonhoof lock` | `unlock` — lock/unlock dragging
+- `/moonhoof reset` — reset bar position
+- `/moonhoof driveby` — toggle solo `/targetfriendplayer` fallback
+- `/moonhoof pets` — toggle buffing friendly pets
+- `/moonhoof refresh <seconds>` — refresh threshold (`0`–`1800`, default `0`)
+- `/moonhoof motw [toggle|key <KEY>|clear|shift|ctrl|alt|<KEY>]`
+- `/moonhoof thorns [toggle|key <KEY>|clear|shift|ctrl|alt|<KEY>]`
+- `/moonhoof debug` — toggle debug printing
+
+## Keybinds
+
+Bind in **Options → Keybindings → AddOns → Moonhoof's Addon** (`Smart Mark of the Wild`, `Smart Thorns`) or with `/moonhoof motw key F` / `/moonhoof thorns key G`. Override bindings refuse `Super`/`Meta` keys.
 
 ## Install
 
 ### With OmaForge (Linux)
-
-Once a release exists:
 
 ```sh
 omaforge install -c forever github:ninepointlabs/moonhoofs-addon
 omaforge update -c forever          # later versions
 ```
 
-### By hand (any OS)
+## Development
 
-Download the zip from [GitHub Releases](https://github.com/ninepointlabs/moonhoofs-addon/releases) and unzip it so the
-folder is `World of Warcraft/_forever_/Interface/AddOns/MoonhoofsAddon`. From a checkout, `tools/install-dev.sh <AddOns
-folder>` copies only the files WoW needs. Then `/reload` and `/moonhoof`.
+Copy into your WoW Forever AddOns folder:
 
-## Getting started
-
-1. Type `/moonhoof` (the only slash command).
-2. Pick a spec: Balance, Feral or Restoration. Under level 10 there are no talents, so pick what you plan to level as.
-   The suggestion: **level as Feral**, then at 40 dual spec **Feral (A) + Restoration (B)**.
-3. Drag the **Druid bar** (buff button, cooldowns) and the **consumables bar** somewhere handy. Keys are optional and
-   unbound by default.
-4. Turn off what you don't want in **Settings > Features**. Off means off: no events, no frames, no reminders.
-
-## Features
-
-Screens: **Home** · *Druid:* Learn (Your specs, Forms, Class quests, Buffs & reagents) · Settings (Features, Specs,
-About the data, About).
-
-| Switch | What it does | Default |
-|---|---|---|
-| Form HUD | your mana in Bear, Cat, Travel and Aquatic Form (Blizzard's frame shows only one power bar), energy and combo points in Cat, rage in Bear, shifts left per form, a warning when you can't afford to shift back, a short hint (Clearcasting, 5 combo points, low mana); optional sound at 5 combo points | on |
-| Buff button (Druid bar) | one press casts Mark of the Wild or Thorns on the next one who needs it: you, your group, then your friendly target, at a rank that lands on them; out of combat only | on |
-| Form buttons (Druid bar) | one button per form you know, with its cost and shifts left | off (Blizzard's stance bar has your forms) |
-| Cooldowns (Druid bar) | Innervate, Rebirth, Barkskin, Tranquility, Nature's Swiftness, Dash: ready or time left, each can be hidden; never casts | on |
-| Consumables bar | food and drink, healing and mana potions, healthstone, bandage, buff food, elixir, and a weapon stone (Feral) or spell oil (Balance, Restoration): the best one you carry for your level, that exact stack; plus your Rebirth seed count | on |
-| Reminders | Mark of the Wild missing, Thorns (off by default), Rebirth seeds low, your next class quest; quiet in combat, when dead and on a flight path | on |
-| Trainer note at level up | a short note when new spells or ranks wait at your trainer (quest and talent spells left out) | on |
-| "Your specs" guide | Balance, Feral (cat and bear) and Restoration in plain words: role, how it plays, weapons by level, key buttons | on |
-| "Forms" guide | every form: level, how you get it, cost, what it uses, plus tips | on |
-| Class quests and buffs list | your class quests by level for your race and faction (with Mark done), Mark of the Wild, Thorns, Gift of the Wild and Rebirth ranks with reagents, Moonglade | on |
-| Minimap button | opens the window | on |
-
-## What it can't do (and why)
-
-Forever gives addons no combat log, and other units' health, casts and auras are secret in combat. Inside instances
-names and GUIDs are secret too. Secure buttons only change out of combat, and every action needs your click or key
-press: the buff button aims itself between fights and stays put during one. When Forever hides your mana or energy in
-combat, the bars still draw (the game fills them) but the numbers and shifts left say "hidden"; the addon never
-guesses. There's no energy tick timer, because sources disagree on whether Forever energy comes in ticks.
-
-## Where the information comes from
-
-Blizzard (the Hunter and Druid class deep dive, the beta and launch development notes, the hotfix thread), Icy Veins
-guides and database, warcraft.wiki.gg, Warcraft Tavern, endgametools (game tooltips), and the Forever UI source for API
-facts. Every fact carries its source and check date in game. Conflicts between sources are shown in Settings > About
-the data, not decided. See `research/NOTES.md`, `research/sources.md` and the addon survey in
-`research/ADDON-SURVEY.md`.
-
-## For developers
-
-```sh
-python3 tools/build_data.py          # research/parts/*.json -> Data/*.lua (--check fails if stale or rules break)
-lua5.1 tests/run.lua                 # headless tests against the strict WoW mock (luajit works too)
+```bash
+./tools/install-dev.sh
 ```
 
-`research/raw/` (archived pages) stays local. `research/fetch.py` and `research/ivdb.py` are the helpers the research
-used to read Wowhead-style and Icy Veins database pages into `research/raw/`.
+Run the headless Lua 5.1 test suite:
 
-## License and credits
-
-MIT, Nine Point Labs. Moonhoof's Addon is an unofficial fan project, not affiliated with or endorsed by Blizzard
-Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.
+```bash
+lua5.1 tests/run.lua
+```
